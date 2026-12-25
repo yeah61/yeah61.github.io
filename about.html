@@ -1,0 +1,57 @@
+---
+layout: default
+title: About
+navbar_title: About
+permalink: /about/
+sections:
+  - key: education
+    label: Education
+    title: Education
+  - key: experience
+    label: Experience
+    title: Research Experience
+  - key: awards
+    label: Awards
+    title: Selected Honors & Awards
+---
+<div class="yw-about">
+  <header class="yw-about-index">
+    <h1>About</h1>
+    <nav aria-label="About sections">
+      {% for section in page.sections %}
+        {% if site.data.profile[section.key].size > 0 %}
+          <a href="#{{ section.key }}">{{ section.label }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </header>
+  <div class="yw-about-content">
+    {% for section in page.sections %}
+      {% assign entries = site.data.profile[section.key] %}
+      {% if entries.size > 0 %}
+        <section id="{{ section.key }}" class="yw-history" aria-labelledby="{{ section.key }}-title" tabindex="-1">
+          <h2 id="{{ section.key }}-title">{{ section.title | escape }}</h2>
+          <ul>
+            {% for item in entries %}
+              <li class="yw-record{% if item.logo %} yw-with-logo{% endif %}">
+                {% if item.logo %}
+                  <img src="{{ item.logo | relative_url }}" alt="" width="44" height="44">
+                {% endif %}
+                <div class="yw-record-text">
+                  {% if section.key == "awards" %}
+                    {{ item.name }}
+                  {% else %}
+                    <h3>{{ item.name }}</h3>
+                    {% if item.dept %}<div>{{ item.dept }}</div>{% endif %}
+                    <div>{{ item.position }}</div>
+                  {% endif %}
+                </div>
+                <span class="yw-dates">{{ item.date | replace: ' - ', ' – ' }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

@@ -2,32 +2,20 @@
   const nav = document.querySelector('.yw-nav');
   if (!nav) return;
   const toggle = nav.querySelector('.yw-toggle');
-  const menu = nav.querySelector('details');
   const links = nav.querySelector('#yw-links');
-  const close = () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    if (menu) menu.open = false;
-  };
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
   nav.classList.add('enhanced');
   toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    close();
-    if (!open) toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
   });
   document.addEventListener('click', e => {
     if (!nav.contains(e.target) || e.target.closest('a')) close();
-    else if (menu && !menu.contains(e.target)) menu.open = false;
   });
   document.addEventListener('focusin', e => {
     if (!nav.contains(e.target)) close();
-    else if (menu && !menu.contains(e.target)) menu.open = false;
   });
   nav.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (menu && menu.open) {
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
       close();
       toggle.focus();
     }
@@ -47,4 +35,26 @@
     }, {rootMargin: '-16% 0px -60% 0px'});
     observer.observe(research);
   }
+
+  const index = document.querySelector('.yw-about-index nav');
+  if (!index) return;
+  const anchors = Array.from(index.querySelectorAll('a[href^="#"]'));
+  const sections = anchors.map(a => document.getElementById(a.hash.slice(1)));
+  let current;
+  function highlight() {
+    const threshold = Math.max(nav.offsetHeight + 28, innerWidth < 768 ? index.getBoundingClientRect().bottom + 32 : 0);
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let active = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= threshold || atEnd) active = i;
+    });
+    if (current === anchors[active]) return;
+    if (current) current.removeAttribute('aria-current');
+    current = anchors[active];
+    if (current) current.setAttribute('aria-current', 'location');
+  }
+  highlight();
+  window.addEventListener('scroll', highlight, {passive:true});
+  window.addEventListener('resize', highlight);
+  window.addEventListener('load', highlight);
 })();

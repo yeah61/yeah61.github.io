@@ -1,0 +1,14 @@
+{% assign target = '/about/' | relative_url | append: '#' | append: page.section -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | {{ site.data.profile.primary_name }}</title>
+  <link rel="canonical" href="{{ '/about/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ target | escape }}">
+</head>
+<body>
+  <p><a href="{{ target | escape }}">View {{ page.title }} on the About page</a></p>
+</body>
+</html>
