@@ -1,18 +1,15 @@
 ---
+section: sports
 show: true
-width: 4
 date: 2020-01-12 00:01:00 +0800
 ---
-
-<div class="p-4">
-    <h5>Sports Loved</h5>
-    <hr />
-    <p>
-        <li> Basketball — Top 8 in the Chinese Academy of Sciences (Beijing Division)  </li>
-        <li> Badminton — Top 4 in the Chinese Academy of Sciences (Beijing Division)  </li>
-        <li> Table Tennis — Mixed Doubles Champion, Fourth Research Laboratory, IIE, CAS  </li>
-        <li> Swimming </li>
-        <li> Volunteer for 2008 Beĳing Olympic Games </li>
-        <li> Volunteer for FIFA World Cup 2026 </li>
-    </p>
-</div>
+<section class="sc-sports">
+  <h2>Sports Loved</h2>
+  <ul>
+    <li><i class="fa-solid fa-basketball" aria-hidden="true"></i><div><strong>Basketball</strong><span>Top 8 · Chinese Academy of Sciences, Beijing Division</span></div></li>
+    <li><i class="fa-solid fa-medal" aria-hidden="true"></i><div><strong>Badminton</strong><span>Top 4 · Chinese Academy of Sciences, Beijing Division</span></div></li>
+    <li><i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i><div><strong>Table Tennis</strong><span>Mixed Doubles Champion · Fourth Research Laboratory, IIE, CAS</span></div></li>
+    <li><i class="fa-solid fa-person-swimming" aria-hidden="true"></i><div><strong>Swimming</strong></div></li>
+  </ul>
+  <p><i class="fa-solid fa-handshake-angle" aria-hidden="true"></i><span>Volunteer at the Beijing 2008 Olympic Games and the 2026 FIFA World Cup.</span></p>
+</section>

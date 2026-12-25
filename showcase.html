@@ -1,32 +1,64 @@
 ---
 layout: default
-title : Showcase
+title: Showcase
 navbar_title: Showcase
-container_class: container-xl
+show_cats: false
 ---
+<link rel="stylesheet" href="{{ '/assets/showcase/leaflet/leaflet.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/showcase/showcase.css' | relative_url }}">
 
-{% assign cards_by_group = site.showcase | sort: "date" | reverse | where: "show", true | group_by_exp: "item", "item.group" %}
-
-{% for group in cards_by_group %}
-<h1>{{ group.name }}</h1>
-<div class="row grid mb-4">
-    <div class="grid-sizer col-1"></div>
-    {% for item in group.items %}
-    {% if item.width >= 6 -%}
-        {%- assign width_sm = 12 -%}
-        {%- assign width_xs = 12 -%}
-    {%- elsif item.width >= 2 -%}
-        {%- assign width_sm = 6 -%}
-        {%- assign width_xs = 6 -%}
-    {%- else -%}
-        {%- assign width_sm = item.width | times: 2 | at_most: 12 -%}
-        {%- assign width_xs = item.width | times: 2 | at_most: 12 -%}
-    {%- endif -%}
-    <div class="p-2 grid-item col-md-{{ item.width | at_most: 12 }} col-sm-{{ width_sm }} col-{{ width_xs }}">
-        <div class="{% if item.class != null %}{{ item.class }}{% else %}card border-0 shadow-sm bg-white{% endif %}">
-            {{ item.content }}
-        </div>
-    </div>
-    {% endfor %}
+<div class="sc-intro">
+  {% assign about = site.showcase | where: 'section', 'about' | first %}
+  {% assign sports = site.showcase | where: 'section', 'sports' | first %}
+  {{ about.content }}
+  {{ sports.content }}
 </div>
-{% endfor %}
+
+<section id="travel" aria-labelledby="travel-title">
+  <div class="sc-toolbar">
+    <h2 id="travel-title">Travel Map</h2>
+    <div class="sc-switch" role="group" aria-label="Map region">
+      <button type="button" data-region="us" aria-pressed="true">United States</button>
+      <button type="button" data-region="cn" aria-pressed="false">China</button>
+    </div>
+  </div>
+  <div class="sc-atlas">
+    <div class="sc-display">
+      <div id="sc-map" data-url="{{ '/assets/showcase/' | relative_url }}" aria-label="Travel destinations" role="region"></div>
+      <div class="sc-legend">
+        <span><i></i>Visited</span><span><i class="wish"></i>Wishlist</span>
+        <button type="button" id="sc-reset">Reset view</button>
+      </div>
+    </div>
+    <div class="sc-browser">
+      <div class="sc-filters">
+        <div class="sc-stats" aria-live="polite"></div>
+        <input type="search" id="sc-search" autocomplete="off" aria-label="Find a destination" placeholder="Find a destination">
+        <div class="sc-choices">
+          <select aria-label="Visit status" id="sc-status">
+            <option value="all">All places</option>
+            <option value="visited">Visited</option>
+            <option value="wishlist">Wishlist</option>
+          </select>
+          <select aria-label="Place type" id="sc-type">
+            <option value="all">All types</option>
+            <option value="city">Cities</option>
+            <option value="park">Parks &amp; nature</option>
+          </select>
+        </div>
+      </div>
+      <ul id="sc-list" aria-label="Destinations"></ul>
+    </div>
+  </div>
+  <noscript>Please enable JavaScript to explore the maps.</noscript>
+</section>
+
+{% if page.show_cats %}
+  {% assign cats = site.showcase | where: 'group', 'Cats' | where: 'show', true %}
+  <section class="yw-section"><h2>Cats</h2><div class="sc-cats">
+    {% for cat in cats %}<div>{{ cat.content }}</div>{% endfor %}
+  </div></section>
+{% endif %}
+<script type="application/json" id="sc-places">{{ site.data.travel_places | jsonify | replace: '</', '<\/' }}</script>
+<script defer src="{{ '/assets/showcase/leaflet/leaflet.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/showcase/showcase.js' | relative_url }}"></script>
