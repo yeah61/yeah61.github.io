@@ -1,0 +1,8 @@
+---
+layout: default
+title: News
+navbar_title: News
+permalink: /news/
+---
+{% assign total_news = site.news | size %}
+{% include widgets/news_card.html limit=total_news %}

@@ -1,6 +1,7 @@
+{% assign experience_section = include.section | default: 'all' %}
 <div class="row mt-3">
-
   <!-- Education Card -->
+  {% if experience_section == 'all' or experience_section == 'education' %}
   {% if site.data.profile.education %}
   <div class="col-md-12 mb-4" id="education">
     <div class="card border-0 shadow-sm bg-white">
@@ -25,10 +26,11 @@
     </div>
   </div>
   {% endif %}
-
+  {% endif %}
   <!-- Research Experience Card -->
+  {% if experience_section == 'all' or experience_section == 'experience' %}
   {% if site.data.profile.experience %}
-  <div class="col-md-12 mb-4" id="experience"">
+  <div class="col-md-12 mb-4" id="experience">
     <div class="card border-0 shadow-sm bg-white">
       <div class="card-body p-4">
         <h6><i class="fas fa-laptop-code mr-2 text-primary"></i> Research Experience</h6>
@@ -51,8 +53,9 @@
     </div>
   </div>
   {% endif %}
-
+  {% endif %}
   <!-- Honors & Awards Card -->
+  {% if experience_section == 'all' or experience_section == 'awards' %}
   {% if site.data.profile.awards %}
   <div class="col-md-12 mb-4" id="awards">
     <div class="card border-0 shadow-sm bg-white">
@@ -72,8 +75,9 @@
     </div>
   </div>
   {% endif %}
-
+  {% endif %}
   <!-- Teaching Experience Card -->
+  {% if experience_section == 'all' or experience_section == 'teaching' %}
   {% if site.data.profile.teaching %}
   <div class="col-md-12 mb-4" id="teaching">
     <div class="card border-0 shadow-sm bg-white">
@@ -93,5 +97,5 @@
     </div>
   </div>
   {% endif %}
-
+  {% endif %}
 </div>

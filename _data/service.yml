@@ -1,0 +1,47 @@
+# Based on the Professional Service section of the publicly linked CV.
+# Add new service roles after confirming their titles and years.
+- title: Program Committee / Technical Program Committee
+  icon: fas fa-users
+  items:
+  - name: IEEE International Conference on Computer Communications (INFOCOM)
+    date: "2027"
+  - name: IEEE International Conference on Communications (ICC)
+    date: "2027"
+  - name: ACM Conference on Computer and Communications Security (CCS), Poster Session
+    date: "2026"
+
+- title: Journal Reviewing
+  icon: fas fa-book-open
+  items:
+  - name: IEEE Transactions on Dependable and Secure Computing (TDSC)
+    date: "2025, 2026"
+  - name: Neural Networks
+    date: "2025, 2026"
+  - name: ACM Transactions on Internet of Things (TIOT)
+    date: "2026"
+
+- title: External Conference Reviewing
+  icon: fas fa-file-alt
+  items:
+  - name: USENIX Security Symposium
+    date: "2026"
+  - name: ACM Conference on Computer and Communications Security (CCS)
+    date: "2025"
+  - name: IEEE International Conference on Distributed Computing Systems (ICDCS)
+    date: "2024"
+  - name: IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)
+    date: "2022, 2023"
+  - name: Annual Computer Security Applications Conference (ACSAC)
+    date: "2023"
+  - name: IEEE TrustCom
+    date: "2022"
+
+- title: Community Service
+  icon: fas fa-hands-helping
+  items:
+  - name: "GenCyber Teacher Camp, Student Volunteer and Teaching Assistant (NSA/NSF-funded)"
+    date: "2023"
+  - name: "GEA Research Symposium, Student Judge, University of Kansas"
+    date: "2023"
+  - name: "EAI SecureComm, Session Moderator"
+    date: "2022"

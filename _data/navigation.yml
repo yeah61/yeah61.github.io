@@ -1,9 +1,20 @@
+# Each name must match the corresponding page's navbar_title.
 pages:
-# NOTE: `name` field must match the `navbar_title` field in the page's front matter to ensure the correct page is highlighted in the navbar.
-#       For example, the `navbar_title` field in `showcase.html` is "Showcase" and the `name` field here should also be "Showcase"
 - name: Home
   url: /
+- name: News
+  url: /news/
+- name: Education
+  url: /education/
+- name: Experience
+  url: /experience/
 - name: Publications
   url: /publications
+- name: Awards
+  url: /awards/
+- name: Teaching
+  url: /teaching/
+- name: Service
+  url: /service/
 - name: Showcase
   url: /showcase

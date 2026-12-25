@@ -1,0 +1,30 @@
+---
+layout: default
+title: Academic Service
+navbar_title: Service
+permalink: /service/
+---
+<div class="row mt-3" id="service">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm bg-white mb-4">
+            <div class="card-body p-4">
+                <h4 class="mb-4"><i class="fas fa-hands-helping mr-2 text-primary"></i> Academic Service</h4>
+                {% for group in site.data.service %}
+                <section class="{% unless forloop.first %}border-top pt-3 mt-3{% endunless %}">
+                    <h6 class="mb-3"><i class="{{ group.icon }} mr-2 text-primary"></i>{{ group.title }}</h6>
+                    <ul class="list pl-3 mb-1">
+                        {% for item in group.items %}
+                        <li class="mb-2">
+                            <div class="d-flex flex-column flex-sm-row justify-content-between">
+                                <span class="mr-sm-3">{{ item.name | escape }}</span>
+                                <span class="text-muted no-break"><em>{{ item.date | escape }}</em></span>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
