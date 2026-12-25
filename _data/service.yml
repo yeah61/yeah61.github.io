@@ -10,7 +10,7 @@
   - name: ACM Conference on Computer and Communications Security (CCS), Poster Session
     date: "2026"
 
-- title: Journal Reviewing
+- title: Journal Reviewer
   icon: fas fa-book-open
   items:
   - name: IEEE Transactions on Dependable and Secure Computing (TDSC)
@@ -39,9 +39,13 @@
 - title: Community Service
   icon: fas fa-hands-helping
   items:
-  - name: "GenCyber Teacher Camp, Student Volunteer and Teaching Assistant (NSA/NSF-funded)"
+  - name: "Reviewer, Fellowship Application, Internet Society" 
+    date: "2027"
+  - name: "Judge, ECEE Graduate Research Day, Arizona State University"
+    date: "2026"
+  - name: "Teaching Assistant, GenCyber Teacher Camp (NSA/NSF-funded)."
     date: "2023"
-  - name: "GEA Research Symposium, Student Judge, University of Kansas"
+  - name: "Judge, GEA Research Symposium, University of Kansas"
     date: "2023"
-  - name: "EAI SecureComm, Session Moderator"
+  - name: "Session Moderator, EAI SecureComm"
     date: "2022"
