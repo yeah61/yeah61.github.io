@@ -1,101 +1,75 @@
-<div class="row">
-    <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-5">
-                <div class="row">
-                    <div class="col">
-                        {% if site.data.profile.portrait_url %}
-                        <!-- When the screen is wider than md, float the portrait on the right -->
-                        <div class="figure float-right ml-4 mb-4 d-none d-md-block">
-                            <img
-                                src="{{ site.data.profile.portrait_url | relative_url }}"
-                                class="figure-img img-fluid img-thumbnail"
-                                style="height: 200px;"
-                                data-toggle="tooltip"
-                                data-placement="top"
-                                title="{{ site.data.profile.portrait_caption }}">
-                        </div>
-                        {% endif %}
-                        <div class="d-flex">
-                            <div class="h1 font-weight-normal">
-                                {{ site.data.profile.primary_name }} <small>{{ site.data.profile.secondary_name }}</small>
-                            </div>
-                            {% if site.data.profile.portrait_url %}
-                            <div class="ml-auto d-md-none">
-                                <a target="_blank" href="{{ site.data.profile.portrait_url | relative_url }}">
-                                    <img src="{{ site.data.profile.portrait_url | relative_url }}" class="rounded-circle" style="height: 48px;" alt="Portrait">
-                                </a>
-                            </div>
-                            {% endif %}
-                        </div>
-                        <div class="text-profile-position">
-                            {% for position in site.data.profile.positions %}
-                            {% if position.logo -%}
-                            <img src="{{ position.logo | relative_url }}" alt="Logo" class="inline-badge"/>
-                            {%- endif %}
-                            {{ position.name }}<br/>
-                            {% endfor %}
-                        </div>
-                        <div class="text-profile-bio mt-3" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
-                            {{ site.data.profile.short_bio }}
-                        </div>
-                        {% if site.data.profile.cv_link %}
-                            <a target="_blank" href="{{ site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-alt"></i> Curriculum Vitae</a>
-                        {% endif %}
-                    </div>
-
-                </div>
-                <hr />
-                <div class="row">
-                    <div class="col">
-                        <a class="pr-3 no-break" href="mailto:{{ site.data.profile.email_primary | encode_email }}">
-                          <i class="fas fa-at"></i> <span class="email-text">{{ site.data.profile.email_primary | replace: "@", "(at)" }}</span>
-                        </a>
-                        <a class="pr-3 no-break" href="mailto:{{ site.data.profile.email_secondary | encode_email }}">
-                          <i class="fas fa-at"></i> <span class="email-text">{{ site.data.profile.email_secondary | replace: "@", "(at)" }}</span>
-                        </a>
-                        {% if site.data.profile.gscholar %}
-                        {%- if site.data.profile.gscholar contains 'scholar.google' -%}
-                        {%- assign gscholar_url = site.data.profile.gscholar -%}
-                        {%- else -%}
-                        {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar -%}
-                        {%- endif -%}
-                        <a class="pr-3 no-break" target="_blank" href="{{ gscholar_url }}">
-                            <i class="fab fa-google-scholar"></i> Google Scholar
-                        </a>
-                        {% endif %}
-
-                        {% if site.data.profile.github %}
-                        <a class="pr-3 no-break" target="_blank" href="https://github.com/{{ site.data.profile.github }}">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        {% endif %}
-                        {% if site.data.profile.wechat_qrcode %}
-                        <a class="pr-3 no-break" data-toggle="modal" data-target="#modal-wechat">
-                            <i class="fab fa-weixin"></i> WeChat
-                        </a>
-                        {% endif %}
-                        {% if site.data.profile.twitter %}
-                        <a class="pr-3 no-break" target="_blank" href="https://twitter.com/{{ site.data.profile.twitter }}">
-                            <i class="fab fa-twitter"></i> Twitter
-                        </a>
-                        {% endif %}
-                        {% if site.data.profile.linkedin %}
-                        <a class="pr-3 no-break" target="_blank" href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}">
-                            <i class="fab fa-linkedin"></i> LinkedIn
-                        </a>
-                        {% endif %}
-                        {% if site.data.profile.orcid %}
-                        <a class="pr-3 no-break" target="_blank" href="https://orcid.org/{{ site.data.profile.orcid }}">
-                            <i class="fab fa-orcid"></i> ORCID
-                        </a>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
+{% assign person = site.data.profile %}
+{% assign research = site.data.research %}
+<section class="yw-profile" aria-labelledby="yw-name">
+  <div class="yw-intro">
+    <h1 id="yw-name">{{ person.primary_name }}{% if person.secondary_name != blank %} <small>{{ person.secondary_name }}</small>{% endif %}</h1>
+    <div class="yw-position">
+      {% if research.role %}<strong>{{ research.role | escape }}</strong>{% endif %}
+      {% for affiliation in person.positions %}
+        <span>{% if affiliation.logo %}<img alt="" src="{{ affiliation.logo | relative_url }}">{% endif %}{{ affiliation.name }}</span>
+      {% endfor %}
     </div>
-</div>
+    {% if research.intro != blank %}
+      <p class="yw-lead">{{ research.intro | escape }}</p>
+      <details class="yw-bio">
+        <summary>Full biography</summary>
+        <div class="text-profile-bio"{% if person.short_bio_text_justify %} style="text-align:justify"{% endif %}>{{ person.short_bio }}</div>
+      </details>
+    {% else %}
+      <div class="text-profile-bio">{{ person.short_bio }}</div>
+    {% endif %}
+    <div class="yw-actions">
+      {% if person.cv_link %}
+        <a class="yw-primary" target="_blank" rel="noopener" href="{{ person.cv_link | relative_url }}"><i aria-hidden="true" class="far fa-file-pdf"></i> Curriculum Vitae</a>
+      {% endif %}
+      {% if person.gscholar %}
+        {% assign scholar = person.gscholar %}
+        {% unless scholar contains 'scholar.google' %}
+          {% assign scholar = 'https://scholar.google.com/citations?user=' | append: scholar %}
+        {% endunless %}
+        <a target="_blank" rel="noopener" href="{{ scholar }}"><i aria-hidden="true" class="fas fa-graduation-cap"></i> Google Scholar</a>
+      {% endif %}
+    </div>
+  </div>
+  {% if person.portrait_url %}
+    <a href="{{ person.portrait_url | relative_url }}" class="yw-portrait" target="_blank" rel="noopener" title="{{ person.portrait_caption | escape }}">
+      <img src="{{ person.portrait_url | relative_url }}" alt="{{ person.primary_name | escape }}" fetchpriority="high">
+    </a>
+  {% endif %}
+  <div class="yw-contacts">
+    {% for address in (1..2) %}
+      {% if address == 1 %}{% assign email = person.email_secondary %}{% else %}{% assign email = person.email_primary %}{% endif %}
+      {% if email != blank %}
+        <a href="mailto:{{ email | encode_email }}"><i class="far fa-envelope" aria-hidden="true"></i> {{ email | replace: "@", "(at)" }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if site.data.profile.github %}
+      <a class="no-break" target="_blank" rel="noopener noreferrer" href="https://github.com/{{ site.data.profile.github }}">
+          <i class="fab fa-github"></i> GitHub
+      </a>
+      {% endif %}
+      {% if site.data.profile.wechat_qrcode %}
+      <button class="yw-wechat" type="button" data-toggle="modal" data-target="#modal-wechat">
+          <i class="fab fa-weixin"></i> WeChat
+      </button>
+      {% endif %}
+      {% if site.data.profile.twitter %}
+      <a class="no-break" target="_blank" rel="noopener noreferrer" href="https://twitter.com/{{ site.data.profile.twitter }}">
+          <i class="fab fa-twitter"></i> Twitter
+      </a>
+      {% endif %}
+      {% if site.data.profile.linkedin %}
+      <a class="no-break" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}">
+          <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+      {% endif %}
+      {% if site.data.profile.orcid %}
+      <a class="no-break" target="_blank" rel="noopener noreferrer" href="https://orcid.org/{{ site.data.profile.orcid }}">
+          <i class="fab fa-orcid"></i> ORCID
+      </a>
+      {% endif %}
+  </div>
+</section>
 {% if site.data.profile.wechat_qrcode %}
 <div class="modal fade" id="modal-wechat" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-sm">

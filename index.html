@@ -1,30 +1,58 @@
 ---
 layout: default
-title : Homepage
+title: Homepage
 navbar_title: Home
 ---
 {% include widgets/profile_card.html %}
-
 {% include widgets/debug_repo_name.html %}
-
 {% include widgets/debug_url.html %}
 
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-    {% endif %}
-{% endif %}
-
-{% if site.data.display.homepage.show_experience %}
-    {% include widgets/experience_card.html %}
-{% endif %}
+<section id="research" class="yw-section" aria-labelledby="areas-heading" tabindex="-1">
+  <h2 id="areas-heading">Research Interests</h2>
+  <div class="yw-areas">
+    {% for area in site.data.research.areas %}
+    <article>
+      {% if area.image %}
+      <img class="yw-area-art" alt="" src="{{ area.image | relative_url }}">
+      {% else %}
+      <div aria-hidden="true" class="yw-area-art yw-{{ area.band }}"></div>
+      {% endif %}
+      <div class="yw-area-text">
+        <h3>{{ area.title | escape }}</h3>
+        <p>{{ area.description | escape }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
 {% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-    %}
+  {% assign pubs = site.publications | sort: 'date' | reverse | where: 'selected', true %}
+  {% if pubs.size > 0 %}
+  <section id="publications" class="yw-section" aria-labelledby="selected-heading">
+    <header class="yw-heading">
+      <h2 id="selected-heading">Selected Publications</h2>
+      <a href="{{ '/publications' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="yw-papers">
+      {% for paper in pubs %}
+        {% if paper.authors.first == site.data.profile.primary_name %}
+          {% include widgets/publication_item.html item=paper %}
+        {% endif %}
+      {% endfor %}
+      {% for paper in pubs %}
+        {% unless paper.authors.first == site.data.profile.primary_name %}
+          {% include widgets/publication_item.html item=paper %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endif %}
+
+{% if site.data.display.homepage.show_news and site.news.size > 0 %}
+  {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+{% endif %}
+{% if site.data.display.homepage.show_experience %}
+  {% include widgets/experience_card.html %}
 {% endif %}

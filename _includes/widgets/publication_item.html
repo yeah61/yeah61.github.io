@@ -1,54 +1,43 @@
-{% assign item = include.item %}
-<div class="d-none d-md-block">
-    <div class="row no-gutters {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray">
-        <div class="col-md-3 col-xl-2 mb-md-0 p-md-3">
-            {%- if item.cover -%}
-            <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy w-100 rounded-sm" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
-            {%- else -%}
-            <svg class="bubble-visual-hash lazy w-100 rounded-sm" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200"></svg>
-            {%- endif -%}
-        </div>
-        <div class="col-md-9 col-xl-10 p-3 pl-md-0">
-            <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
-            <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-            <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
-            <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
-            
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                {% for link in item.links %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                {% else %}
-                <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
-                {% endif %}
-                {% endfor %}
-            </p>
-
-        </div>
+{% assign work = include.item %}
+{% assign paper_label = nil %}
+{% for label in site.data.paper_labels %}
+  {% if work.title contains label.match %}
+    {% assign paper_label = label %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+{% assign venue = work.venue_short | default: paper_label.venue %}
+{% assign award = work.award | default: paper_label.award %}
+{% assign pub_year = work.date | date: '%Y' %}
+{% if work.pub_date %}{% assign pub_year = work.pub_date %}{% endif %}
+<article class="yw-paper">
+  {% if work.cover %}
+    <a class="yw-cover" target="_blank" rel="noopener" href="{{ work.cover | relative_url }}" aria-label="Enlarge figure for {{ work.title | strip | escape }}">
+      <img loading="lazy" alt="" src="{{ work.cover | relative_url }}">
+    </a>
+  {% endif %}
+  <div class="yw-citation">
+    <div class="yw-tags">
+      <span class="yw-venue">{{ venue | default: work.pub | strip }} {{ pub_year }}</span>
+      {% if award %}<span class="yw-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ award | escape }}</span>{% endif %}
     </div>
-</div>
-
-<div class="row no-gutters d-md-none {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray {% if include.first %}rounded-xl-top{% endif %} {% if include.last %}rounded-xl-bottom{% endif %} {% if item.cover %}lazy{% endif %}" data-src="{{ item.cover | relative_url }}">
-    <div class="w-100 {% if include.first %}rounded-xl-top{% endif %} {% if include.last %}rounded-xl-bottom{% endif %}" style="background-color: rgba(255,255,255,0.9);">
-        <div class="d-flex align-items-start flex-column py-3 px-4">
-            <div class="mb-auto"></div>
-            <div>
-                <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
-                <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-                <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
-                <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
-                
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    {% for link in item.links %}
-                    {% if link[1].url %}
-                    <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                    {% else %}
-                    <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
-                    {% endif %}
-                    {% endfor %}
-                </p>
-            </div>
-        </div>
+    <h3>{{ work.title | strip }}</h3>
+    <div class="yw-authors">{% include widgets/author_list.html authors=work.authors %}</div>
+    <div class="yw-source">{{ work.pub_pre }}{% if venue %}<i>{{ work.pub | strip }}</i>{% endif %}{% unless paper_label.published %} {{ work.pub_post }}{% endunless %} {{ work.pub_last }}
+      {% if work.semantic_scholar_id %}<span data-semantic-scholar-id="{{ work.semantic_scholar_id }}"></span>{% endif %}
     </div>
-
-</div>
+    <div class="yw-resources">
+      {% for resource in work.links %}
+        {% assign href = resource[1].url | default: resource[1] %}
+        {% unless href contains ':' or href contains '//' %}{% assign href = href | relative_url %}{% endunless %}
+        <a href="{{ href | escape }}" rel="noopener noreferrer" target="{{ resource[1].target | default: '_blank' }}">{{ resource[0] | escape }}</a>
+      {% endfor %}
+      {% if work.abstract %}
+        <details class="yw-abstract">
+          <summary>Abstract</summary>
+          <div>{{ work.abstract }}</div>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+</article>

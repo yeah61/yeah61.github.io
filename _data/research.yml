@@ -1,0 +1,16 @@
+# Optional: add image: /assets/images/... to an area to use your own photo.
+role: Postdoctoral Scholar
+areas:
+  - title: Embodied AI Security
+    band: robot
+    description: How robots and UAVs interpret their surroundings and act safely when sensor readings are unreliable.
+  - title: Multimodal Sensing Security
+    band: camera
+    description: How physical signals affect cameras and other sensors, and what their combined readings can reveal about people.
+  - title: Mobile & CPS Security
+    band: phone
+    description: Security and privacy in Android devices, connected vehicles, and other cyber-physical systems.
+# Leave intro empty to show the original full biography immediately.
+intro: >-
+  I study how physical signals shape what intelligent systems sense and how they act.
+  My research focuses on the security of embodied AI, multimodal sensing, and mobile and cyber-physical systems.

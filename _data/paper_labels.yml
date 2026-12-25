@@ -1,0 +1,18 @@
+# Optional short labels for existing papers. New papers can set venue_short and award in their front matter.
+- match: PhantomSeal
+  venue: ACM CCS
+  award: Distinguished Artifact Award
+  published: true
+- match: When Side Channels Meet
+  venue: ICICS
+  published: true
+- match: Beyond Conventional Triggers
+  venue: NDSS
+- match: The Invisible Polyjuice Potion
+  venue: ACM CCS
+- match: A Novel Fully Sensor-driven
+  venue: ACSAC Poster
+- match: Ethics of Computer Security
+  venue: ACM CCS Poster
+- match: A Near Field Communication
+  venue: IEEE TrustCom
