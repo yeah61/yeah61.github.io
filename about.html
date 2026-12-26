@@ -14,6 +14,58 @@ sections:
     label: Awards
     title: Selected Honors & Awards
 ---
+<style>
+#awards { --honor-navy:#16324f; --honor-blue:#205d99; --honor-gold:#865710; --honor-rule:#dbe4ed; padding-bottom:1.15rem }
+#awards .honors { list-style:none; padding:0; margin:0 }
+#awards .honors > li {
+  display:grid; grid-template-columns:2.1rem minmax(0,1fr) auto; gap:0 1rem;
+  align-items:center; padding:.9rem .85rem; border:0;
+  border-top:1px solid var(--honor-rule); color:var(--honor-navy);
+  font-size:1rem; line-height:1.45; break-inside:avoid
+}
+#awards .honors > li.honor-featured {
+  color:#513a10; background:#fff8e7; border:1px solid #efdbad;
+  border-radius:10px; margin-bottom:.65rem; padding-block:1rem
+}
+#awards .honor-featured + li:not(.honor-featured) { border-top:0 }
+#awards .honor-icon {
+  display:grid; place-items:center; width:2.1rem; height:2.1rem;
+  color:var(--honor-blue); background:#edf4fb; border-radius:50%
+}
+#awards .honor-travel { color:#486785; background:#eef2f6 }
+#awards .honor-featured .honor-icon { color:var(--honor-gold); background:#ffedba }
+#awards .honor-name { display:block; font-weight:700; overflow-wrap:anywhere }
+#awards .honor-featured .honor-name { font-size:1.07rem }
+#awards .honor-org, #awards .honor-year { color:#506579; font-size:.91rem }
+#awards .honor-featured :is(.honor-org,.honor-year) { color:#765016 }
+#awards .honor-year { white-space:nowrap; font-variant-numeric:tabular-nums }
+#awards .honor-archive { border-top:1px solid var(--honor-rule); margin-top:.15rem }
+#awards .honor-archive summary {
+  display:flex; align-items:center; justify-content:center; gap:.55rem;
+  list-style:none; cursor:pointer; min-height:46px; padding:.75rem .25rem .4rem;
+  font-size:.94rem; font-weight:700; color:var(--honor-blue)
+}
+#awards .honor-archive summary::after {
+  content:""; width:.48rem; height:.48rem; border:solid currentColor;
+  border-width:0 1.7px 1.7px 0; transform:rotate(45deg); margin:0 0 .25rem
+}
+#awards .honor-archive[open] summary { padding-bottom:.85rem }
+#awards .honor-archive[open] summary::after { transform:rotate(225deg); margin: .25rem 0 0 }
+#awards .honor-hide, #awards details[open] .honor-show { display:none }
+#awards details[open] .honor-hide { display:inline }
+@media (max-width:640px) {
+  #awards .honors > li { grid-template-columns:1.8rem minmax(0,1fr); gap:.15rem .65rem; padding:.78rem .45rem; align-items:start }
+  #awards .honor-icon { width:1.8rem; height:1.8rem; font-size:.89rem; grid-row:span 2 }
+  #awards .honor-year { grid-column:2; font-size:.85rem }
+  #awards .honor-name { font-size:.96rem }
+  #awards .honor-featured .honor-name { font-size:1rem }
+}
+@media print {
+  #awards .honor-archive summary { display:none }
+  #awards details.honor-archive::details-content { content-visibility:visible; display:block }
+  #awards details.honor-archive .honors { display:block }
+}
+</style>
 <div class="yw-about">
   <header class="yw-about-index">
     <h1>About</h1>
@@ -31,25 +83,96 @@ sections:
       {% if entries.size > 0 %}
         <section id="{{ section.key }}" class="yw-history" aria-labelledby="{{ section.key }}-title" tabindex="-1">
           <h2 id="{{ section.key }}-title">{{ section.title | escape }}</h2>
-          <ul>
+          {% if section.key == "awards" %}
+            {% comment %}
+              Keep all awards in _data/profile.yml. Only featured entries are visible on arrival.
+              Optional fields per award: category (trophy, fellowship, academic,
+              funding, travel) and featured (true or false).
+            {% endcomment %}
+            {% assign featured_rows = '' %}
+            {% assign other_rows = '' %}
             {% for item in entries %}
-              <li class="yw-record{% if item.logo %} yw-with-logo{% endif %}">
-                {% if item.logo %}
-                  <img src="{{ item.logo | relative_url }}" alt="" width="44" height="44">
-                {% endif %}
-                <div class="yw-record-text">
-                  {% if section.key == "awards" %}
-                    {{ item.name }}
-                  {% else %}
+              {% assign title = item.name | strip | replace: '  ', ' ' | replace: 'DAVID D. and MILDRED H. ROBB AWARD', 'David D. and Mildred H. Robb Award' | replace: 'The second prize of the Science and Technology Award', 'Second Prize of the Science and Technology Award' %}
+              {% assign parts = title | split: ' - ' %}
+              {% assign name = parts | first | strip %}
+              {% assign org = title | remove_first: name | remove_first: ' - ' | strip %}
+              {% assign key = title | downcase %}
+              {% assign featured = false %}
+              {% assign kind = 'academic' %}
+              {% if key contains 'distinguished artifact award' and key contains 'ccs' %}
+                {% assign featured = true %}
+                {% assign kind = 'trophy' %}
+              {% elsif key contains 'ndss fellow' %}
+                {% assign featured = true %}
+                {% assign kind = 'fellowship' %}
+              {% elsif key contains 'travel' %}
+                {% assign kind = 'travel' %}
+              {% elsif key contains 'fellow' %}
+                {% assign kind = 'fellowship' %}
+              {% elsif key contains 'fund' or key contains 'grant' or key contains 'scholarship' %}
+                {% assign kind = 'funding' %}
+              {% endif %}
+              {% assign award_name = name | downcase %}
+              {% case award_name %}
+                {% when 'acm ccs travel grant award (about 1 of 30 worldwide)', 'second prize of the science and technology award (ranked 2nd)', 'annual outstanding researcher award (20 out of 690)' %}
+                  {% assign featured = true %}
+              {% endcase %}
+              {% if item.featured != nil %}{% assign featured = item.featured %}{% endif %}
+              {% assign kind = item.category | default: kind %}
+              {% case kind %}
+                {% when 'trophy' %}{% assign icon = 'trophy' %}{% assign label = 'Distinction' %}
+                {% when 'fellowship' %}{% assign icon = 'medal' %}{% assign label = 'Fellowship' %}
+                {% when 'travel' %}{% assign icon = 'plane' %}{% assign label = 'Travel funding' %}
+                {% when 'funding' %}{% assign icon = 'graduation-cap' %}{% assign label = 'Research funding or scholarship' %}
+                {% else %}{% assign icon = 'award' %}{% assign label = 'Academic honor' %}
+              {% endcase %}
+              {% capture row %}
+                <li{% if featured %} class="honor-featured"{% endif %}>
+                  <span class="honor-icon honor-{{ kind | escape }}" role="img" aria-label="{{ label }}">
+                    <i class="fas fa-{{ icon }}" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <span class="honor-name">{{ name | escape }}</span>
+                    {% if org != blank %}<span class="honor-org">{{ org | escape }}</span>{% endif %}
+                  </div>
+                  <span class="honor-year">{{ item.date | escape }}</span>
+                </li>
+              {% endcapture %}
+              {% if featured %}
+                {% assign featured_rows = featured_rows | append: row %}
+              {% else %}
+                {% assign other_rows = other_rows | append: row %}
+              {% endif %}
+            {% endfor %}
+            {% if featured_rows != empty %}
+              <ul class="honors">{{ featured_rows }}</ul>
+            {% endif %}
+            {% if other_rows != empty %}
+              <details class="honor-archive">
+                <summary>
+                  <span class="honor-show">Show other awards</span>
+                  <span class="honor-hide">Hide other awards</span>
+                </summary>
+                <ul class="honors">{{ other_rows }}</ul>
+              </details>
+            {% endif %}
+          {% else %}
+            <ul>
+              {% for item in entries %}
+                <li class="yw-record{% if item.logo %} yw-with-logo{% endif %}">
+                  {% if item.logo %}
+                    <img src="{{ item.logo | relative_url }}" alt="" width="44" height="44">
+                  {% endif %}
+                  <div class="yw-record-text">
                     <h3>{{ item.name }}</h3>
                     {% if item.dept %}<div>{{ item.dept }}</div>{% endif %}
                     <div>{{ item.position }}</div>
-                  {% endif %}
-                </div>
-                <span class="yw-dates">{{ item.date | replace: ' - ', ' – ' }}</span>
-              </li>
-            {% endfor %}
-          </ul>
+                  </div>
+                  <span class="yw-dates">{{ item.date | replace: ' - ', ' – ' }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
         </section>
       {% endif %}
     {% endfor %}
