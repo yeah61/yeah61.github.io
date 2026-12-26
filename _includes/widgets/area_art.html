@@ -1,0 +1,5 @@
+{% if include.area.image %}
+  <img class="yw-area-art" alt="" src="{{ include.area.image | relative_url }}">
+{% else %}
+  <div aria-hidden="true" class="yw-area-art yw-{{ include.area.band }}"></div>
+{% endif %}

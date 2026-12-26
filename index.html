@@ -8,19 +8,20 @@ navbar_title: Home
 {% include widgets/debug_url.html %}
 
 <section id="research" class="yw-section" aria-labelledby="areas-heading" tabindex="-1">
-  <h2 id="areas-heading">Research Interests</h2>
+  <header class="yw-heading">
+    <h2 id="areas-heading">Research Interests</h2>
+    <a href="{{ '/research/' | relative_url }}">Research overview <span aria-hidden="true">→</span></a>
+  </header>
   <div class="yw-areas">
     {% for area in site.data.research.areas %}
     <article>
-      {% if area.image %}
-      <img class="yw-area-art" alt="" src="{{ area.image | relative_url }}">
-      {% else %}
-      <div aria-hidden="true" class="yw-area-art yw-{{ area.band }}"></div>
-      {% endif %}
-      <div class="yw-area-text">
-        <h3>{{ area.title | escape }}</h3>
-        <p>{{ area.description | escape }}</p>
-      </div>
+      <a class="yw-area-link" href="{{ '/research/' | relative_url }}#{{ area.id }}" aria-labelledby="card-{{ area.id }}">
+        {% include widgets/area_art.html area=area %}
+        <div class="yw-area-text">
+          <h3 id="card-{{ area.id }}">{{ area.title | escape }}<span aria-hidden="true">→</span></h3>
+          <p>{{ area.description | escape }}</p>
+        </div>
+      </a>
     </article>
     {% endfor %}
   </div>

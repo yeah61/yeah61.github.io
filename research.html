@@ -1,0 +1,99 @@
+---
+layout: default
+title: Research
+navbar_title: Research
+permalink: /research/
+---
+{% assign research = site.data.research %}
+<div class="yw-about yw-research">
+  <header class="yw-about-index">
+    <h1>Research</h1>
+    <nav aria-label="Research sections">
+      <a href="#overview">Overview</a>
+      {% for area in research.areas %}
+        <a href="#{{ area.id }}">{{ area.label | escape }}</a>
+      {% endfor %}
+      <a href="#projects">Selected Projects</a>
+      <a href="#future">Future Directions</a>
+    </nav>
+    <label class="yr-picker" hidden>
+      <span>On this page</span>
+      <select aria-label="Jump to research section"></select>
+    </label>
+  </header>
+
+  <div class="yw-about-content">
+    <div class="yr-sheet">
+      <section id="overview" tabindex="-1" aria-labelledby="overview-title">
+        <h2 id="overview-title">{{ research.overview_title | escape }}</h2>
+        <p>{{ research.overview | escape }}</p>
+      </section>
+      {% for area in research.areas %}
+        <section class="yr-area" id="{{ area.id }}" tabindex="-1" aria-labelledby="{{ area.id }}-title">
+          <div class="yr-area-body">
+            <h2 id="{{ area.id }}-title">{{ area.title | escape }}</h2>
+            <p>{{ area.detail | escape }}</p>
+            {% if area.projects.size > 0 %}
+              <div class="yr-related">
+                {% for ref in area.projects %}
+                  {% assign related = research.projects | where: 'id', ref | first %}
+                  {% if related %}<a href="#project-{{ related.id }}">{{ related.name | escape }} <span aria-hidden="true">↓</span></a>{% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          {% include widgets/area_art.html area=area %}
+        </section>
+      {% endfor %}
+    </div>
+
+    <section class="yr-sheet yr-projects" id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <header class="yw-heading">
+        <h2 id="projects-title">Selected Research Projects</h2>
+        <a href="{{ '/publications' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+      </header>
+      {% for project in research.projects %}
+        {% assign paper = nil %}
+        {% for item in site.publications %}
+          {% if item.title contains project.match %}
+            {% assign paper = item %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        <article class="yw-paper" id="project-{{ project.id }}" aria-labelledby="title-{{ project.id }}" tabindex="-1">
+          {% if paper.cover %}
+            <a class="yw-cover" href="{{ paper.cover | relative_url }}" target="_blank" rel="noopener" aria-label="Enlarge figure for {{ project.name | escape }}">
+              <img src="{{ paper.cover | relative_url }}" alt="" loading="lazy">
+            </a>
+          {% endif %}
+          <div class="yw-citation">
+            {% if paper %}
+              <div class="yw-tags"><span class="yw-venue">{{ paper.venue_short | default: project.venue | escape }} {% if paper.pub_date %}{{ paper.pub_date }}{% else %}{{ paper.date | date: '%Y' }}{% endif %}</span></div>
+            {% endif %}
+            <h3 id="title-{{ project.id }}">{{ project.name | escape }}</h3>
+            <p>{{ project.summary | escape }}</p>
+            {% if paper.links %}
+              <div class="yw-resources" role="group" aria-label="{{ project.name | escape }} resources">
+                {% for resource in paper.links %}
+                  {% assign href = resource[1].url | default: resource[1] %}
+                  {% unless href contains ':' or href contains '//' %}{% assign href = href | relative_url %}{% endunless %}
+                  <a href="{{ href | escape }}" target="{{ resource[1].target | default: '_blank' }}" rel="noopener noreferrer" aria-label="{{ resource[0] | escape }} for {{ project.name | escape }}">{{ resource[0] | escape }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+
+    <section class="yr-sheet yr-future" id="future" aria-labelledby="future-title" tabindex="-1">
+      <h2 id="future-title">Future Research Directions</h2>
+      <dl>
+        {% for direction in research.future %}
+          <dt>{{ direction.topic | escape }}</dt>
+          <dd>{{ direction.question | escape }}</dd>
+        {% endfor %}
+      </dl>
+    </section>
+  </div>
+</div>
