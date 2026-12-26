@@ -15,7 +15,7 @@ sections:
     title: Selected Honors & Awards
 ---
 <style>
-#awards { --honor-navy:#16324f; --honor-blue:#205d99; --honor-gold:#865710; --honor-rule:#dbe4ed; padding-bottom:1.15rem }
+#awards { --honor-navy:#16324f; --honor-blue:#205d99; --honor-rule:#dbe4ed; padding-bottom:1.15rem }
 #awards .honors { list-style:none; padding:0; margin:0 }
 #awards .honors > li {
   display:grid; grid-template-columns:2.1rem minmax(0,1fr) auto; gap:0 1rem;
@@ -24,8 +24,8 @@ sections:
   font-size:1rem; line-height:1.45; break-inside:avoid
 }
 #awards .honors > li.honor-featured {
-  color:#513a10; background:#fff8e7; border:1px solid #efdbad;
-  border-radius:10px; margin-bottom:.65rem; padding-block:1rem
+  color:var(--honor-navy); background:#f1f6fb; border:0; box-shadow:inset 3px 0 var(--honor-blue);
+  border-radius:0 9px 9px 0; margin-bottom:.5rem; padding-block:.85rem
 }
 #awards .honor-featured + li:not(.honor-featured) { border-top:0 }
 #awards .honor-icon {
@@ -33,11 +33,12 @@ sections:
   color:var(--honor-blue); background:#edf4fb; border-radius:50%
 }
 #awards .honor-travel { color:#486785; background:#eef2f6 }
-#awards .honor-featured .honor-icon { color:var(--honor-gold); background:#ffedba }
+#awards .honor-featured .honor-icon { color:var(--honor-blue); background:#deebf8 }
 #awards .honor-name { display:block; font-weight:700; overflow-wrap:anywhere }
 #awards .honor-featured .honor-name { font-size:1.07rem }
 #awards .honor-org, #awards .honor-year { color:#506579; font-size:.91rem }
-#awards .honor-featured :is(.honor-org,.honor-year) { color:#765016 }
+#awards .honor-featured .honor-year { color:var(--honor-blue); font-weight:700 }
+#awards .honor-featured .honor-org { color:#445d74 }
 #awards .honor-year { white-space:nowrap; font-variant-numeric:tabular-nums }
 #awards .honor-archive { border-top:1px solid var(--honor-rule); margin-top:.15rem }
 #awards .honor-archive summary {
@@ -96,6 +97,10 @@ sections:
               {% assign parts = title | split: ' - ' %}
               {% assign name = parts | first | strip %}
               {% assign org = title | remove_first: name | remove_first: ' - ' | strip %}
+              {% if item.organization %}
+                {% assign org = item.organization %}
+                {% if item.note %}{% assign org = org | append: ' · ' | append: item.note %}{% endif %}
+              {% endif %}
               {% assign key = title | downcase %}
               {% assign featured = false %}
               {% assign kind = 'academic' %}
@@ -114,10 +119,12 @@ sections:
               {% endif %}
               {% assign award_name = name | downcase %}
               {% case award_name %}
-                {% when 'acm ccs travel grant award (about 1 of 30 worldwide)', 'second prize of the science and technology award (ranked 2nd)', 'annual outstanding researcher award (20 out of 690)' %}
+                {% when 'doctoral student research fund award (30 annually)', 'acm ccs travel grant award (about 1 of 30 worldwide)', 'second prize of the science and technology award (ranked 2nd)', 'annual outstanding researcher award (20 out of 690)' %}
                   {% assign featured = true %}
               {% endcase %}
               {% if item.featured != nil %}{% assign featured = item.featured %}{% endif %}
+              {% if item.icon == 'research' %}{% assign kind = 'funding' %}{% endif %}
+              {% if item.icon == 'trophy' %}{% assign kind = 'trophy' %}{% endif %}
               {% assign kind = item.category | default: kind %}
               {% case kind %}
                 {% when 'trophy' %}{% assign icon = 'trophy' %}{% assign label = 'Distinction' %}
