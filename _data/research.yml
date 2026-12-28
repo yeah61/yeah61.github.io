@@ -6,38 +6,51 @@ areas:
     id: embodied-ai
     label: Embodied AI
     detail: >-
-      A robot’s next observation depends on its last action. Turning toward an object, for example, changes what its cameras can see. I study how robots and drones can recognize unreliable observations and decide when to pause, seek another view, or continue a task.
+      I study embodied AI jailbreaks, focusing on how misleading sensor inputs can cause robots and drones to violate safety constraints.
+      My work on robot authentication explores how physical actions can help verify a robot’s identity.
+      I also investigate how teams of robots can coordinate securely when they receive conflicting observations from their peers.
     projects: []
-    description: How robots and UAVs interpret their surroundings and act safely when sensor readings are unreliable.
-  - title: Multimodal Sensing Security
+    description: I study how robots and drones respond to misleading sensor inputs and establish trust when working together.
+  - title: Visual & Multimodal AI Security
     band: camera
     id: multimodal-sensing
-    label: Multimodal Sensing
+    label: Visual & Multimodal AI
     detail: >-
-      A camera can register light that a person cannot see. I study how differences between human perception and sensor measurements affect systems such as face recognition. I also ask what information a combination of sensors can reveal about a person’s activity.
-    projects: [polyjuice]
-    description: How physical signals affect cameras and other sensors, and what their combined readings can reveal about people.
+      I study how physical adversarial attacks affect what computer vision systems perceive.
+      My work on deepfake defense aims to protect both a person’s likeness and the original context of their images.
+      In multimodal systems, I ask when one sensor can verify another’s readings and when a common disturbance can mislead both.
+    projects: [polyjuice, phantomseal]
+    description: I study how physical attacks and digital forgeries affect what AI systems perceive and learn across multiple modalities.
   - title: Mobile & CPS Security
     band: phone
     id: mobile-cps
     label: Mobile & CPS
     detail: >-
-      A phone can both produce vibrations and sense motion. I study the privacy implications of these interactions on Android, and how software permissions account for the physical connections between components. Related questions arise in connected vehicles and other cyber-physical systems.
+      My Android security research examines how well app permissions protect user privacy.
+      I study how side channels can reveal private activity and how covert channels can undermine isolation between apps.
+      In cyber-physical systems, I investigate how to secure sensor–actuator loops, where each action shapes what the system senses next.
     projects: [sensorbomb, attack-chain]
-    description: Security and privacy in Android devices, connected vehicles, and other cyber-physical systems.
+    description: I study privacy on mobile devices and the security of sensing and control in cyber-physical systems.
 # Leave intro empty to show the original full biography immediately.
 intro: >-
-  I study how physical signals shape what intelligent systems sense and how they act.
-  My research focuses on the security of embodied AI, multimodal sensing, and mobile and cyber-physical systems.
+  I study how intelligent systems use physical signals to perceive the world, make decisions, and establish trust.
+  My research spans the security of embodied AI, visual and multimodal AI, and mobile and cyber-physical systems.
 
-# Research page. Area IDs also form the public URLs on the homepage.
+# Area IDs also form the public URLs on the homepage.
 overview_title: Security of Physical AI
 overview: >-
-  How can a machine tell when to trust its sensors? I study how physical signals influence what intelligent systems perceive, what they reveal about people, and how they act. My work connects sensor measurements to decisions in systems ranging from smartphones to autonomous robots.
+  When can intelligent systems trust what they sense? My research examines how physical signals shape what AI systems learn and how they act. I also study how sensing can help devices verify identity and protect user privacy.
 
 # "match" identifies an existing paper by a distinctive part of its title.
 # Its figure, year and resource links come from _publications.
 projects:
+  - id: phantomseal
+    name: PhantomSeal
+    match: PhantomSeal
+    venue: ACM CCS
+    summary: >-
+      Face swapping can misuse a person’s likeness or reuse the scene from their photo with someone else’s face.
+      PhantomSeal protects both the person’s identity and the image context before sharing and supports forensic tracing if the image is manipulated.
   - id: sensorbomb
     name: SensorBomb
     match: Beyond Conventional Triggers
@@ -56,12 +69,3 @@ projects:
     venue: ACM CCS
     summary: >-
       A face can look unchanged to a person while a camera records a different image. We showed that this discrepancy under infrared illumination can lead a face recognition system to misidentify a person.
-
-# Public, high-level research questions.
-future:
-  - topic: Robot safety
-    question: How can a robot recognize that a sensor reading is unreliable early enough to stop a potentially unsafe action?
-  - topic: Sensor fusion
-    question: When two sensors agree, how can a system tell whether they offer independent evidence or share the same source of error?
-  - topic: Mobile privacy
-    question: How can a phone let an app measure movement without revealing unrelated activities to the app?

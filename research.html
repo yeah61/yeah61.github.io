@@ -14,7 +14,6 @@ permalink: /research/
         <a href="#{{ area.id }}">{{ area.label | escape }}</a>
       {% endfor %}
       <a href="#projects">Selected Projects</a>
-      <a href="#future">Future Directions</a>
     </nav>
     <label class="yr-picker" hidden>
       <span>On this page</span>
@@ -71,7 +70,6 @@ permalink: /research/
               <div class="yw-tags"><span class="yw-venue">{{ paper.venue_short | default: project.venue | escape }} {% if paper.pub_date %}{{ paper.pub_date }}{% else %}{{ paper.date | date: '%Y' }}{% endif %}</span></div>
             {% endif %}
             <h3 id="title-{{ project.id }}">{{ project.name | escape }}</h3>
-            <p>{{ project.summary | escape }}</p>
             {% if paper.links %}
               <div class="yw-resources" role="group" aria-label="{{ project.name | escape }} resources">
                 {% for resource in paper.links %}
@@ -84,16 +82,6 @@ permalink: /research/
           </div>
         </article>
       {% endfor %}
-    </section>
-
-    <section class="yr-sheet yr-future" id="future" aria-labelledby="future-title" tabindex="-1">
-      <h2 id="future-title">Future Research Directions</h2>
-      <dl>
-        {% for direction in research.future %}
-          <dt>{{ direction.topic | escape }}</dt>
-          <dd>{{ direction.question | escape }}</dd>
-        {% endfor %}
-      </dl>
     </section>
   </div>
 </div>
