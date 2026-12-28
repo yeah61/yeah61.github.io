@@ -96,6 +96,13 @@ us:
   - ["Lassen Volcanic NP", "wishlist", "park", 40.4977, -121.4207]
   - ["Redwood NP", "wishlist", "park", 41.2132, -124.0046]
   - ["Big Bend NP", "wishlist", "park", 29.1275, -103.2425]
+  - ["Tucson, AZ", "visited", "city", 32.22174, -110.92648]
+  - ["Saguaro National Park", "visited", "park", 32.296738, -111.166618]
+  - ["Santa Fe, NM", "wishlist", "city", 35.68698, -105.9378]
+  - ["El Paso, TX", "wishlist", "city", 31.75872, -106.48693]
+  - ["White Sands National Park", "wishlist", "park", 32.77917, -106.17194]
+  - ["West Sedona, AZ", "wishlist", "city", 34.86724, -111.80543]
+  - ["Flagstaff, AZ", "wishlist", "city", 35.19807, -111.65127]
 cn:
   - ["Harbin, Heilongjiang", "visited", "city", 45.8038, 126.5349]
   - ["Changchun, Jilin", "visited", "city", 43.816, 125.3235]
