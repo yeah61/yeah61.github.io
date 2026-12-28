@@ -28,9 +28,9 @@ areas:
     detail: >-
       My Android security research examines how well app permissions protect user privacy.
       I study how side channels can reveal private activity and how covert channels can undermine isolation between apps.
-      In cyber-physical systems, I investigate how to secure sensor–actuator loops, where each action shapes what the system senses next.
+      My work on sensor–actuator loop security examines how cyber-physical systems can maintain safe control when an action changes what their sensors observe next.
     projects: [sensorbomb, attack-chain]
-    description: I study privacy on mobile devices and the security of sensing and control in cyber-physical systems.
+    description: I study privacy on Android devices and the security of feedback loops between sensors and actuators in cyber-physical systems.
 # Leave intro empty to show the original full biography immediately.
 intro: >-
   I study how intelligent systems use physical signals to perceive the world, make decisions, and establish trust.
