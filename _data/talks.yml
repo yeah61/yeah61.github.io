@@ -1,0 +1,59 @@
+# Newest year first. Each title can have multiple dated appearances.
+# Add optional slides, paper or video URLs to the relevant event.
+- year: 2026
+  talks:
+    - title: "Stealthy Sensor Exploitation in Practice: Physical, Contextual, and Control-Plane Attacks"
+      events:
+        - date: "2026-05-13"
+          venue: NAISS Lab, The University of Hong Kong (HKU)
+          type: Invited talk
+          location: Hosted by Prof. Shinan Liu
+    - title: "Beyond Conventional Triggers: Auto-Contextualized Covert Triggers for Android Logic Bombs"
+      events:
+        - date: "2026-02-24"
+          venue: NDSS Symposium
+          location: San Diego, CA
+          slides: https://www.ndss-symposium.org/wp-content/uploads/f0348-wang-slides.pdf
+          paper: https://www.ndss-symposium.org/wp-content/uploads/2026-f348-paper.pdf
+- year: 2025
+  talks:
+    - title: A Novel Fully Sensor-Driven Attack Chain
+      events:
+        - date: "2025-12-11"
+          venue: ACSAC
+          type: Poster
+          location: Honolulu, HI
+          paper: https://www.acsac.org/2025/files/web/poster-acsac25-final12.pdf
+        - date: "2025-10-23"
+          venue: I2S Student Organization Meeting
+          type: Invited talk
+          location: University of Kansas
+    - title: "Agile: An Effective Laser-Based Physical Adversarial Attack against Face Recognition"
+      events:
+        - date: "2025-10-01"
+          venue: Falling into AI with Google
+          location: University of Kansas
+- year: 2024
+  talks:
+    - title: "The Invisible Polyjuice Potion: An Effective Physical Adversarial Attack against Face Recognition"
+      events:
+        - date: "2024-10-17"
+          venue: ACM CCS
+          location: Salt Lake City, UT
+          slides: https://kuscholarworks.ku.edu/server/api/core/bitstreams/72bb2a2b-913b-484e-b8dd-8636d68172d3/content
+          paper: https://dl.acm.org/doi/pdf/10.1145/3658644.3670382
+        - date: "2024-10-12"
+          venue: CANSec
+          location: University of Oklahoma, Norman, OK
+    - title: Stealthily Evading Surveillance Camera Face Recognition
+      events:
+        - date: "2024-04-04"
+          venue: FBI and KU Cybersecurity Conference
+          location: University of Kansas
+- year: 2023
+  talks:
+    - title: Laser Man against Unauthorized Facial Recognition Systems
+      events:
+        - date: "2023-03-03"
+          venue: I2S Student Research Symposium
+          location: University of Kansas

@@ -1,0 +1,77 @@
+---
+layout: default
+title: Talks & Presentations
+navbar_title: Talks
+permalink: /talks/
+---
+<style>
+@media(min-width:768px){.yt-rest{display:block; font-size:clamp(1.02rem,1.5vw,1.35rem); margin-top:.15rem; letter-spacing:-.02em}}
+.yt-page .yw-history { padding-bottom:.45rem }
+.yt-page .yw-history h2 { margin-bottom:.85rem }
+.yt-page .yt-topic { padding:1.15rem 0; border-top:1px solid var(--rule); break-inside:avoid }
+.yt-topic h3 { margin:0 0 .65rem; font:700 1.13rem/1.4 Lato,"Segoe UI",Arial,sans-serif; text-wrap:pretty }
+.yt-event { display:grid; grid-template-columns:4rem minmax(0,1fr) auto; align-items:baseline; gap:.2rem .9rem; font-size:.96rem; line-height:1.5 }
+.yt-event + .yt-event { margin-top:.55rem }
+.yt-event time { color:var(--blue); font-weight:700; font-variant-numeric:tabular-nums }
+.yt-venue { padding-left:.95rem; border-left:2px solid var(--rule); color:var(--muted) }
+.yt-venue strong { color:var(--ink); font-weight:700 }
+.yt-kind { display:inline-block; font-size:.81rem; font-weight:700; padding:.05rem .44rem; vertical-align:.06rem; margin-right:.36rem; border-radius:4px; background:#edf2f6; color:#435b70 }
+.yt-kind-invited { color:#155888; background:#e3f1fc }
+.yt-links { display:flex; gap:1rem; font-weight:700; font-size:.9rem }
+.yt-links a { text-decoration:underline; text-underline-offset:3px; text-decoration-color:#97b4ce }
+.yt-links a:hover { text-decoration-color:currentColor }
+@media(max-width:991.98px){
+  .yt-event { grid-template-columns:3.6rem minmax(0,1fr); gap:.22rem .55rem }
+  .yt-links { grid-column:2; padding-left:.85rem }
+  .yt-venue { padding-left:.72rem }
+}
+@media(max-width:767.98px){
+  .yt-page .yw-about-index nav {overflow-x:auto}
+  .yt-page .yw-about-index a {min-width:3.4rem}
+  .yt-topic h3 { font-size:1.03rem }
+  .yt-event { font-size:.90rem; grid-template-columns:3rem minmax(0,1fr) }
+  .yt-event + .yt-event { margin-top:.8rem }
+  .yt-venue span:last-child { display:block }
+  .yt-venue .yt-sep { display:none }
+  .yt-page .yw-history { scroll-margin-top:3.1rem }
+}
+</style>
+<div class="yw-about yt-page">
+  <header class="yw-about-index">
+    <h1>Talks<span class="yt-rest"> &amp; Presentations</span></h1>
+    <nav aria-label="Presentations by year">
+      {% for group in site.data.talks %}
+      <a href="#talks-{{ group.year }}">{{ group.year }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <div class="yw-about-content">
+    {% for group in site.data.talks %}
+    <section class="yw-history" id="talks-{{ group.year }}" aria-labelledby="year-{{ group.year }}" tabindex="-1">
+      <h2 id="year-{{ group.year }}">{{ group.year }}</h2>
+      {% for talk in group.talks %}
+      <article class="yt-topic">
+        <h3>{{ talk.title | escape }}</h3>
+        <ul>
+          {% for event in talk.events %}
+          <li class="yt-event">
+            <time datetime="{{ event.date }}">{{ event.date | date: "%b %-d" }}</time>
+            <div class="yt-venue">
+              {% if event.type %}<span class="yt-kind{% if event.type == 'Invited talk' %} yt-kind-invited{% endif %}">{{ event.type | escape }}</span>{% endif %}<strong>{{ event.venue | escape }}</strong><span class="yt-sep"> · </span><span>{{ event.location | escape }}</span>
+            </div>
+            {% if event.slides or event.paper or event.video %}
+            <div class="yt-links">
+              {% if event.slides %}<a href="{{ event.slides | escape }}" aria-label="Slides for {{ talk.title | escape }}">Slides</a>{% endif %}
+              {% if event.paper %}<a href="{{ event.paper | escape }}" aria-label="Paper for {{ talk.title | escape }}">Paper</a>{% endif %}
+              {% if event.video %}<a href="{{ event.video | escape }}" aria-label="Video of {{ talk.title | escape }}">Video</a>{% endif %}
+            </div>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</div>
