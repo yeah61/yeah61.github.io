@@ -5,6 +5,16 @@ navbar_title: Research
 permalink: /research/
 ---
 {% assign research = site.data.research %}
+<style>
+@media screen and (min-width:768px) {
+  .yw-about.yw-research { grid-template-columns:minmax(min-content, 18%) minmax(0, 1fr) }
+  .yw-research .yw-about-index a { text-wrap:balance }
+  .yw-research .yw-about-index h1 {
+    white-space:nowrap;
+    font-size:clamp(1.85rem, 3vw, 2.35rem);
+  }
+}
+</style>
 <div class="yw-about yw-research">
   <header class="yw-about-index">
     <h1>Research</h1>
