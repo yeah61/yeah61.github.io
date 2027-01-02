@@ -73,6 +73,8 @@ navbar_title: Publications
         </summary>
         <p>* Corresponding author</p>
         {% for citation in site.data.citations.earlier %}
+          {% assign article_doi = citation.doi | default: '' | strip %}
+          {% assign article_pdf = citation.url | default: '' | strip %}
           <article class="yw-paper">
             <div class="yw-tags"><span class="yw-venue">{{ citation.year }}</span></div>
             <h3>{{ citation.title | escape }}</h3>
@@ -81,8 +83,8 @@ navbar_title: Publications
             </div>
             <div class="yw-source"><i>{{ citation.journal | escape }}</i>, {{ citation.volume }}({{ citation.issue }}), {{ citation.pages }}</div>
             <div class="yw-resources">
-              {% if citation.doi != blank %}<a href="https://doi.org/{{ citation.doi | escape }}" target="_blank" rel="noopener noreferrer">DOI</a>{% endif %}
-              {% if citation.url != blank %}<a href="{{ citation.url | escape }}" target="_blank" rel="noopener noreferrer">PDF</a>{% endif %}
+              {% if article_doi.size > 0 %}<a href="https://doi.org/{{ article_doi | escape }}" target="_blank" rel="noopener noreferrer">DOI</a>{% endif %}
+              {% if article_pdf.size > 0 %}<a href="{{ article_pdf | escape }}" target="_blank" rel="noopener noreferrer">PDF</a>{% endif %}
               {% include widgets/bibtex.html record=citation %}
             </div>
           </article>

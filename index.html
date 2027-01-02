@@ -96,17 +96,17 @@ featured_order:
       <a href="{{ '/publications' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
     </header>
     <div class="yw-papers">
-      {% for key in page.featured_order %}
+      {% for featured_title_fragment in page.featured_order %}
         {% for paper in pubs %}
-          {% if paper.title contains key %}
+          {% if paper.title contains featured_title_fragment %}
             {% include widgets/publication_item.html item=paper %}
           {% endif %}
         {% endfor %}
       {% endfor %}
       {% for paper in pubs %}
         {% assign pinned = false %}
-        {% for key in page.featured_order %}
-          {% if paper.title contains key %}
+        {% for featured_title_fragment in page.featured_order %}
+          {% if paper.title contains featured_title_fragment %}
             {% assign pinned = true %}
             {% break %}
           {% endif %}
