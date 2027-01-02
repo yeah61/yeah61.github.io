@@ -14,6 +14,11 @@ permalink: /research/
     font-size:clamp(1.85rem, 3vw, 2.35rem);
   }
 }
+.yr-ongoing { margin-top:1rem; padding:.8rem 1rem; background:#f3f7fc; border-left:3px solid #799fc1; border-radius:0 7px 7px 0 }
+.yr-ongoing h3 { font:700 .95rem/1.45 var(--sans, sans-serif); color:var(--blue); margin:0 0 .35rem }
+.yr-ongoing ul { padding-left:1.12rem; margin:0; line-height:1.5; font-size:.94rem }
+.yr-ongoing li+li { margin-top:.24rem }
+.yr-ongoing li::marker { color:#527ea5 }
 </style>
 <div class="yw-about yw-research">
   <header class="yw-about-index">
@@ -42,6 +47,14 @@ permalink: /research/
           <div class="yr-area-body">
             <h2 id="{{ area.id }}-title">{{ area.title | escape }}</h2>
             <p>{{ area.detail | escape }}</p>
+            {% if area.ongoing %}
+              <div class="yr-ongoing">
+                <h3>Ongoing Research</h3>
+                <ul>
+                  {% for topic in area.ongoing %}<li>{{ topic | escape }}</li>{% endfor %}
+                </ul>
+              </div>
+            {% endif %}
             {% if area.projects.size > 0 %}
               <div class="yr-related">
                 {% for ref in area.projects %}

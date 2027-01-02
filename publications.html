@@ -22,6 +22,26 @@ navbar_title: Publications
   .yw-publications .yw-about-index a { min-width:3.4rem }
   .yw-publications .yw-history { scroll-margin-top:3.1rem }
 }
+.yw-publications :is(.yw-history,.yw-citation,.yw-resources,.yw-bib) { min-width:0 }
+.yw-publications .yw-bib { max-width:100% }
+.yw-bib pre {
+  color:#213b54; background:#f4f8fb; padding:.85rem 1rem; border:1px solid var(--rule);
+  border-radius:8px; font: .86rem/1.58 ui-monospace,Consolas,monospace;
+  white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 .55rem;
+}
+.yw-bib pre code { color:inherit; font:inherit; white-space:inherit; overflow-wrap:anywhere }
+.yw-bib button { cursor:pointer; padding:.38rem .84rem; font-size:.875rem; background:var(--blue); border:none; color:white; border-radius:5px }
+.yw-bib button:hover { background:#143e66 }
+.yw-bib [role=status] { font-size:.88rem; padding-left:.5rem }
+#earlier .yw-archive > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer; padding-bottom:1rem; list-style:none }
+#earlier .yw-archive > summary::after { content:"+"; font-size:1.55rem; line-height:1; transform:none }
+#earlier .yw-archive[open] > summary::after { content:"−" }
+#earlier .yw-archive h2 { margin:0; font-size:clamp(1.25rem,2.2vw,1.58rem) }
+#earlier .yw-archive small { display:block; font:400 .94rem/1.6 var(--sans,sans-serif); color:var(--muted); margin-top:.25rem; letter-spacing:normal }
+#earlier .yw-paper { display:block; padding-block:1.25rem }
+#earlier .yw-paper h3 { font-size:1.08rem }
+#earlier p { color:var(--muted); font-size:.92rem; margin:0 0 .85rem }
+@media print { .yw-bib, .yw-archive > summary::after { display:none !important } }
 </style>
 
 <div class="yw-about yw-publications">
@@ -31,6 +51,7 @@ navbar_title: Publications
       {% for year in pubs_by_year %}
       <a href="#year-{{ year.name }}">{{ year.name }}</a>
       {% endfor %}
+      {% if site.data.citations.earlier.size > 0 %}<a href="#earlier">Earlier</a>{% endif %}
     </nav>
   </header>
   <div class="yw-about-content">
@@ -42,5 +63,73 @@ navbar_title: Publications
       {% endfor %}
     </section>
     {% endfor %}
+    {% if site.data.citations.earlier.size > 0 %}
+    <section class="yw-history" id="earlier" aria-labelledby="heading-earlier" tabindex="-1">
+      <details class="yw-archive">
+        <summary>
+          <h2 id="heading-earlier">Earlier Publications in Optics and Sensing
+            <small>2013–2016 · {{ site.data.citations.earlier.size }} journal articles</small>
+          </h2>
+        </summary>
+        <p>* Corresponding author</p>
+        {% for citation in site.data.citations.earlier %}
+          <article class="yw-paper">
+            <div class="yw-tags"><span class="yw-venue">{{ citation.year }}</span></div>
+            <h3>{{ citation.title | escape }}</h3>
+            <div class="yw-authors">
+              {% for author in citation.authors %}{% unless forloop.first %}, {% endunless %}{% if author == site.data.profile.primary_name %}<strong>{{ author | escape }}{% if citation.corresponding %}<sup>*</sup>{% endif %}</strong>{% else %}{{ author | escape }}{% endif %}{% endfor %}
+            </div>
+            <div class="yw-source"><i>{{ citation.journal | escape }}</i>, {{ citation.volume }}({{ citation.issue }}), {{ citation.pages }}</div>
+            <div class="yw-resources">
+              {% if citation.doi != blank %}<a href="https://doi.org/{{ citation.doi | escape }}" target="_blank" rel="noopener noreferrer">DOI</a>{% endif %}
+              {% if citation.url != blank %}<a href="{{ citation.url | escape }}" target="_blank" rel="noopener noreferrer">PDF</a>{% endif %}
+              {% include widgets/bibtex.html record=citation %}
+            </div>
+          </article>
+        {% endfor %}
+      </details>
+    </section>
+    {% endif %}
   </div>
 </div>
+<script>
+(() => {
+  const root = document.querySelector('.yw-publications');
+  const archive = root.querySelector('.yw-archive');
+  if (archive) {
+    const reveal = () => {
+      if (location.hash === '#earlier') {
+        archive.open = true;
+        document.getElementById('earlier').scrollIntoView();
+      }
+    };
+    root.querySelector('a[href="#earlier"]').addEventListener('click', () => { archive.open = true; });
+    window.addEventListener('hashchange', reveal);
+    reveal();
+  }
+  root.querySelectorAll('.yw-bib button').forEach(button => {
+    button.hidden = false;
+    const code = button.parentElement.querySelector('code');
+    const status = button.nextElementSibling;
+    let timeout;
+    button.addEventListener('click', async () => {
+      clearTimeout(timeout);
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copied = true;
+      } catch (_) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        if (copied) selection.removeAllRanges();
+      }
+      status.textContent = copied ? 'Copied' : 'Text selected. Use your device’s Copy command.';
+      timeout = setTimeout(() => { status.textContent = ''; }, 4500);
+    });
+  });
+})();
+</script>

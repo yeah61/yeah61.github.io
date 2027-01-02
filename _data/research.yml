@@ -8,7 +8,10 @@ areas:
     detail: >-
       I study embodied AI jailbreaks, focusing on how misleading sensor inputs can cause robots and drones to violate safety constraints.
       My work on robot authentication explores how physical actions can help verify a robot’s identity.
-      I also investigate how teams of robots can coordinate securely when they receive conflicting observations from their peers.
+      I am also interested in how robots can coordinate securely when their observations conflict.
+    ongoing:
+      - Robot Authentication through Physical Actions
+      - Security of Embodied AI Decision-Making
     projects: []
     description: I study how robots and drones respond to misleading sensor inputs and establish trust when working together.
   - title: Visual & Multimodal AI Security
@@ -28,13 +31,14 @@ areas:
     detail: >-
       My Android security research examines how well app permissions protect user privacy.
       I study how side channels can reveal private activity and how covert channels can undermine isolation between apps.
-      My work on sensor–actuator loop security examines how cyber-physical systems can maintain safe control when an action changes what their sensors observe next.
+      I also study sensor and actuator security in cyber-physical systems, where an action can change what a sensor measures next.
     projects: [sensorbomb, attack-chain]
     description: I study privacy on Android devices and the security of feedback loops between sensors and actuators in cyber-physical systems.
 # Leave intro empty to show the original full biography immediately.
 intro: >-
-  I study how intelligent systems use physical signals to perceive the world, make decisions, and establish trust.
-  My research spans the security of embodied AI, visual and multimodal AI, and mobile and cyber-physical systems.
+  I study the security of intelligent systems that sense and act in the physical world.
+  My research explores how physical signals can compromise perception, privacy, and decision-making, and how sensing can help protect these systems.
+  I currently focus on embodied AI security, particularly for robots and drones.
 
 # Area IDs also form the public URLs on the homepage.
 overview_title: Security of Physical AI

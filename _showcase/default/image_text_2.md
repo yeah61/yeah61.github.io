@@ -4,7 +4,7 @@ show: true
 date: 2020-01-12 00:01:00 +0800
 ---
 <section class="sc-sports">
-  <h2>Sports Loved</h2>
+  <h2>Sports &amp; Activities</h2>
   <ul>
     <li><i class="fa-solid fa-basketball" aria-hidden="true"></i><div><strong>Basketball</strong><span>Top 8 · Chinese Academy of Sciences, Beijing Division</span></div></li>
     <li><i class="fa-solid fa-medal" aria-hidden="true"></i><div><strong>Badminton</strong><span>Top 4 · Chinese Academy of Sciences, Beijing Division</span></div></li>

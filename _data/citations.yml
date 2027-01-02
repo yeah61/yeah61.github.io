@@ -1,0 +1,221 @@
+papers:
+- match: PhantomSeal
+  bibtex: |-
+    @inproceedings{ren2026phantomseal,
+      author       = {Liangqin Ren and Zeyan Liu and Ye Wang and Yuxin Chen and Fengjun Li and Bo Luo},
+      title        = {{PhantomSeal: Proactive Deepfakes Defense with Identity/Context Protection and Forensic Tracing}},
+      booktitle    = {Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security},
+      year         = {2026},
+      doi          = {10.1145/3830454.3832581}
+    }
+- match: When Side Channels Meet
+  bibtex: |-
+    @inproceedings{wang2026channels,
+      author       = {Ye Wang and Yuying Li and Bo Luo and Fengjun Li},
+      title        = {{When Side Channels Meet Covert Channels: A Practical Fully Sensor-Driven Attack Chain}},
+      booktitle    = {Information and Communications Security},
+      year         = {2026},
+      pages        = {241--261},
+      doi          = {10.1007/978-981-92-6857-3_13},
+      publisher    = {Springer Nature}
+    }
+- match: Beyond Conventional Triggers
+  bibtex: |-
+    @inproceedings{wang2026triggers,
+      author       = {Ye Wang and Bo Luo and Fengjun Li},
+      title        = {{Beyond Conventional Triggers: Auto-Contextualized Covert Triggers for Android Logic Bombs}},
+      booktitle    = {Network and Distributed System Security Symposium (NDSS)},
+      year         = {2026},
+      doi          = {10.14722/ndss.2026.240348}
+    }
+- match: A Novel Fully Sensor
+  bibtex: |-
+    @misc{wang2025sensorchain,
+      author       = {Ye Wang and Bo Luo and Fengjun Li},
+      title        = {{A Novel Fully Sensor-driven Attack Chain}},
+      year         = {2025},
+      howpublished = {Poster at the Annual Computer Security Applications Conference (ACSAC)},
+      url          = {https://www.acsac.org/2025/files/web/poster-acsac25-final12.pdf}
+    }
+- match: The Invisible Polyjuice Potion
+  bibtex: |-
+    @inproceedings{wang2024polyjuice,
+      author       = {Ye Wang and Zeyan Liu and Bo Luo and Rongqing Hui and Fengjun Li},
+      title        = {{The Invisible Polyjuice Potion: an Effective Physical Adversarial Attack against Face Recognition}},
+      booktitle    = {Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security},
+      year         = {2024},
+      pages        = {3346--3360},
+      doi          = {10.1145/3658644.3670382}
+    }
+- match: Ethics of Computer Security
+  bibtex: |-
+    @inproceedings{li2023ethics,
+      author       = {Kevin Li and Zhaohui Wang and Ye Wang and Bo Luo and Fengjun Li},
+      title        = {{Poster: Ethics of Computer Security and Privacy Research - Current Status and Trends from a Data Perspective}},
+      booktitle    = {Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security},
+      year         = {2023},
+      pages        = {3558--3560},
+      doi          = {10.1145/3576915.3624378}
+    }
+- match: A Near Field Communication
+  bibtex: |-
+    @inproceedings{fan2015nfc,
+      author       = {Wei Fan and Weiqing Huang and Zhujun Zhang and Ye Wang and Degang Sun},
+      title        = {{A Near Field Communication (NFC) Security Model Based on OSI Reference Model}},
+      booktitle    = {2015 IEEE Trustcom/BigDataSE/ISPA},
+      year         = {2015},
+      pages        = {1324--1328},
+      doi          = {10.1109/Trustcom.2015.525}
+    }
+earlier:
+- title: Eavesdropping Attacks on Optical Fiber Communication and Countermeasure of Optical Fiber Sensing Technology
+  authors:
+  - Qingshan Kong
+  - Di Kang
+  - Ye Wang
+  - Meng Zhang
+  - Weiqing Huang
+  corresponding: false
+  journal: Journal of Information Security Research
+  year: 2016
+  volume: 2
+  issue: 2
+  pages: '123'
+  doi: ''
+  url: ''
+  bibtex: |-
+    @article{kong2016eavesdropping,
+      author       = {Qingshan Kong and Di Kang and Ye Wang and Meng Zhang and Weiqing Huang},
+      title        = {{Eavesdropping Attacks on Optical Fiber Communication and Countermeasure of Optical Fiber Sensing Technology}},
+      journal      = {Journal of Information Security Research},
+      year         = {2016},
+      volume       = {2},
+      number       = {2},
+      pages        = {123}
+    }
+- title: Ratio Error of All Fiber Optical Current Transformer Caused by Mean Wavelength's Fluctuation
+  authors:
+  - Xiaxiao Wang
+  - Ye Wang
+  - Yi Qin
+  - Jia Yu
+  corresponding: true
+  journal: Infrared and Laser Engineering
+  year: 2015
+  volume: 44
+  issue: 1
+  pages: 233–238
+  doi: ''
+  url: https://www.researching.cn/ArticlePdf/m00018/2015/44/1/2015-01-0233.pdf
+  bibtex: |-
+    @article{wang2015ratio,
+      author       = {Xiaxiao Wang and Ye Wang and Yi Qin and Jia Yu},
+      title        = {{Ratio Error of All Fiber Optical Current Transformer Caused by Mean Wavelength's Fluctuation}},
+      journal      = {Infrared and Laser Engineering},
+      year         = {2015},
+      volume       = {44},
+      number       = {1},
+      pages        = {233--238},
+      url          = {https://www.researching.cn/ArticlePdf/m00018/2015/44/1/2015-01-0233.pdf}
+    }
+- title: A Novel Faraday Effect Based Semi-Physical Simulation Method for Bandwidth of Fiber-Optic Gyroscope
+  authors:
+  - Xiaxiao Wang
+  - Xichen Wang
+  - Ye Wang
+  - Xiujuan Feng
+  corresponding: false
+  journal: Optik
+  year: 2014
+  volume: 125
+  issue: 3
+  pages: 1358–1360
+  doi: 10.1016/j.ijleo.2013.08.031
+  url: ''
+  bibtex: |-
+    @article{wang2014faraday,
+      author       = {Xiaxiao Wang and Xichen Wang and Ye Wang and Xiujuan Feng},
+      title        = {{A Novel Faraday Effect Based Semi-Physical Simulation Method for Bandwidth of Fiber-Optic Gyroscope}},
+      journal      = {Optik},
+      year         = {2014},
+      volume       = {125},
+      number       = {3},
+      pages        = {1358--1360},
+      doi          = {10.1016/j.ijleo.2013.08.031}
+    }
+- title: Experimental Research on Dynamic Characteristics of Fiber Optical Current Transformer
+  authors:
+  - Xiaxiao Wang
+  - Ye Wang
+  - Xichen Wang
+  - Aimin Wang
+  - Zhiqiang Peng
+  corresponding: true
+  journal: Power System Protection and Control
+  year: 2014
+  volume: 42
+  issue: 3
+  pages: 9–14
+  doi: 10.7667/j.issn.1674-3415.2014.03.002
+  url: ''
+  bibtex: |-
+    @article{wang2014dynamic,
+      author       = {Xiaxiao Wang and Ye Wang and Xichen Wang and Aimin Wang and Zhiqiang Peng},
+      title        = {{Experimental Research on Dynamic Characteristics of Fiber Optical Current Transformer}},
+      journal      = {Power System Protection and Control},
+      year         = {2014},
+      volume       = {42},
+      number       = {3},
+      pages        = {9--14},
+      doi          = {10.7667/j.issn.1674-3415.2014.03.002}
+    }
+- title: Errors of Fiber Delay Line Polarization Crosstalk for All Fiber Optical Current Sensor
+  authors:
+  - Xiaxiao Wang
+  - Yi Qin
+  - Ye Wang
+  corresponding: true
+  journal: Optics and Precision Engineering
+  year: 2014
+  volume: 22
+  issue: 11
+  pages: 2930–2936
+  doi: 10.3788/OPE.20142211.2930
+  url: ''
+  bibtex: |-
+    @article{wang2014crosstalk,
+      author       = {Xiaxiao Wang and Yi Qin and Ye Wang},
+      title        = {{Errors of Fiber Delay Line Polarization Crosstalk for All Fiber Optical Current Sensor}},
+      journal      = {Optics and Precision Engineering},
+      year         = {2014},
+      volume       = {22},
+      number       = {11},
+      pages        = {2930--2936},
+      doi          = {10.3788/OPE.20142211.2930}
+    }
+- title: Measurement Method and Experimental Research of the Temperature Dependence of the Phase Delay of Quarter-Wave Plates
+  authors:
+  - Xiaxiao Wang
+  - Ye Wang
+  - Chuansheng Li
+  - Y. Qin
+  - A. Wang
+  - Z. Peng
+  corresponding: true
+  journal: Chinese Journal of Lasers
+  year: 2013
+  volume: 40
+  issue: 12
+  pages: '1205004'
+  doi: ''
+  url: ''
+  bibtex: |-
+    @article{wang2013phase,
+      author       = {Xiaxiao Wang and Ye Wang and Chuansheng Li and Y. Qin and A. Wang and Z. Peng},
+      title        = {{Measurement Method and Experimental Research of the Temperature Dependence of the Phase Delay of Quarter-Wave Plates}},
+      journal      = {Chinese Journal of Lasers},
+      year         = {2013},
+      volume       = {40},
+      number       = {12},
+      pages        = {1205004}
+    }

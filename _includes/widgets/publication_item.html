@@ -32,6 +32,14 @@
         {% unless href contains ':' or href contains '//' %}{% assign href = href | relative_url %}{% endunless %}
         <a href="{{ href | escape }}" rel="noopener noreferrer" target="{{ resource[1].target | default: '_blank' }}">{{ resource[0] | escape }}</a>
       {% endfor %}
+      {% if page.navbar_title == 'Publications' %}
+        {% for citation in site.data.citations.papers %}
+          {% if work.title contains citation.match %}
+            {% include widgets/bibtex.html record=citation %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
       {% if work.abstract %}
         <details class="yw-abstract">
           <summary>Abstract</summary>

@@ -20,7 +20,7 @@
     {% endif %}
     <div class="yw-actions">
       {% if person.cv_link %}
-        <a class="yw-primary" target="_blank" rel="noopener" href="{{ person.cv_link | relative_url }}"><i aria-hidden="true" class="far fa-file-pdf"></i> Curriculum Vitae</a>
+        <a class="yw-primary" aria-label="Curriculum Vitae" target="_blank" rel="noopener" href="{{ person.cv_link | relative_url }}"><i aria-hidden="true" class="far fa-file-pdf"></i> <span class="yw-cv-long">Curriculum Vitae</span><span class="yw-cv-short" style="display:none">CV</span></a>
       {% endif %}
       {% if person.gscholar %}
         {% assign scholar = person.gscholar %}
@@ -28,6 +28,12 @@
           {% assign scholar = 'https://scholar.google.com/citations?user=' | append: scholar %}
         {% endunless %}
         <a target="_blank" rel="noopener" href="{{ scholar }}"><i aria-hidden="true" class="fas fa-graduation-cap"></i> Google Scholar</a>
+      {% endif %}
+      {% if page.navbar_title == 'Home' and site.data.display.homepage.show_selected_publications %}
+        {% assign featured_papers = site.publications | where: 'selected', true %}
+        {% if featured_papers.size > 0 %}
+          <a href="#publications">Selected Papers <span aria-hidden="true">↓</span></a>
+        {% endif %}
       {% endif %}
     </div>
   </div>

@@ -1,7 +1,102 @@
 ---
 layout: default
-title: "Teaching Experience"
+title: Teaching & Mentoring
 navbar_title: Teaching
 permalink: /teaching/
+mentoring:
+  - name: Liangqin Ren
+    role: Ph.D. candidate
+    school: University of Kansas
+    period: Jan 2025 – May 2026
+    outcome: PhantomSeal
+    venue: ACM CCS 2026
+    project: phantomseal
+  - name: Yuying Li
+    role: Ph.D. student
+    school: University of Kansas
+    period: Jan 2025 – May 2026
+    outcome: When Side Channels Meet Covert Channels
+    venue: ICICS 2026
+    project: attack-chain
+  - name: Weihang Hu
+    role: Master’s student
+    school: University of Chinese Academy of Sciences
+    period: Sep 2018 – Sep 2019
+    outcome: Electromagnetic spectrum analysis using convolutional neural networks
+    venue: Master’s thesis
 ---
-{% include widgets/experience_card.html section="teaching" %}
+<style>
+.yw-teaching .yw-about-index h1 { font-size:clamp(1.9rem,3.1vw,2.35rem) }
+.yw-teaching h1 small { display:block; font-size:.7em; font-weight:500; margin-top:.18rem; color:var(--muted) }
+.yw-teaching .yw-about-content { min-width:0; grid-template-columns:minmax(0,1fr) }
+.yw-teaching .yt-caption { color:var(--muted); margin:0 0 .9rem }
+.yw-teaching .yt-outcome { margin-top:.55rem; display:flex; flex-wrap:wrap; gap:.4rem .65rem; align-items:baseline; font-size:.95rem }
+.yw-teaching .yt-outcome .yw-venue { font-weight:700; padding:.18rem .46rem; border-radius:.25rem; font-size:.84rem }
+.yw-teaching .yt-outcome a { font-weight:700 }
+.yw-teaching .yt-outcome span:last-child { flex:1 1 14rem }
+.yw-teaching .yt-school { margin:1.3rem 0 .15rem; font-size:1.12rem; font-weight:700 }
+.yw-teaching .yt-course li.yw-record { padding:.82rem 0 }
+.yw-teaching .yt-course strong { display:inline-block; margin-right:.45rem; color:var(--blue) }
+@media (max-width:767.98px) {
+  .yw-teaching h1 small { display:inline }
+  .yw-teaching .yw-about-index nav { overflow-x:auto }
+  .yw-teaching .yw-history { scroll-margin-top:3.1rem }
+  .yw-teaching .yw-dates { margin-top:.18rem }
+}
+</style>
+<div class="yw-about yw-teaching">
+  <header class="yw-about-index">
+    <h1>Teaching <small>&amp; Mentoring</small></h1>
+    <nav aria-label="Teaching sections">
+      <a href="#mentoring">Mentoring</a>
+      <a href="#courses">Courses</a>
+    </nav>
+  </header>
+  <div class="yw-about-content">
+    <section class="yw-history" id="mentoring" aria-labelledby="mentoring-title" tabindex="-1">
+      <h2 id="mentoring-title">Research Mentoring</h2>
+      <p class="yt-caption">I have mentored students working on deepfake defense, mobile security, and electromagnetic spectrum analysis.</p>
+      <ul>
+        {% for student in page.mentoring %}
+        <li class="yw-record">
+          <div class="yw-record-text">
+            <h3>{{ student.name | escape }}</h3>
+            <div>{{ student.role | escape }} · {{ student.school | escape }}</div>
+            <div class="yt-outcome">
+              <span class="yw-venue">{{ student.venue | escape }}</span>
+              {% if student.project %}
+                <a href="{{ '/research/' | relative_url }}#project-{{ student.project }}">{{ student.outcome | escape }} <span aria-hidden="true">→</span></a>
+              {% else %}
+                <span>{{ student.outcome | escape }}</span>
+              {% endif %}
+            </div>
+          </div>
+          <span class="yw-dates">{{ student.period }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="yw-history" id="courses" aria-labelledby="courses-title" tabindex="-1">
+      <h2 id="courses-title">Teaching Experience</h2>
+      <h3 class="yt-school">University of Kansas</h3>
+      <p class="yt-caption">Graduate Teaching Assistant</p>
+      <ul class="yt-course">
+        {% for course in site.data.profile.teaching %}
+          {% assign parts = course.name | split: ' - ' %}
+          <li class="yw-record">
+            <div class="yw-record-text"><strong>{{ parts.first | escape }}</strong> {{ parts.last | escape }}</div>
+            <span class="yw-dates">{{ course.date }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <h3 class="yt-school">University of Chinese Academy of Sciences</h3>
+      <p class="yt-caption">Teaching Assistant</p>
+      <ul class="yt-course">
+        <li class="yw-record">
+          <div class="yw-record-text">Physical Space Information Security</div>
+          <span class="yw-dates">Spring 2017</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>

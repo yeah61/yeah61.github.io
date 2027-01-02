@@ -2,15 +2,12 @@
 layout: default
 title: Homepage
 navbar_title: Home
-# Home only. Keys correspond to the section IDs in _data/research.yml.
-home_cards:
-  embodied-ai:
-    description: I study how robots and drones respond to misleading sensor inputs and establish trust when working together.
-  multimodal-sensing:
-    title: Visual & Multimodal AI Security
-    description: I study how physical attacks and digital forgeries affect what AI systems perceive and learn across multiple modalities.
-  mobile-cps:
-    description: I study privacy on Android devices and the security of feedback loops between sensors and actuators in cyber-physical systems.
+# Pin selected papers by a distinctive title fragment. Other selected papers follow by date.
+featured_order:
+  - Beyond Conventional Triggers
+  - The Invisible Polyjuice Potion
+  - PhantomSeal
+  - When Side Channels Meet
 ---
 {% include widgets/profile_card.html %}
 {% include widgets/debug_repo_name.html %}
@@ -20,7 +17,6 @@ home_cards:
 #research .yw-areas article { display:flex; flex-direction:column }
 #research .yw-area-link { display:flex; flex:1 0 auto; flex-direction:column; height:auto }
 #research .yw-area-text { flex:1 0 auto; display:flex; flex-direction:column }
-#research .yw-area-text p { margin:0 0 1rem; text-wrap:pretty }
 #research .yw-area-text h3 { margin-top:0; text-wrap:balance }
 #research .yw-topics {
   display:flex; flex-direction:column; flex:none; gap:.42rem;
@@ -39,6 +35,22 @@ home_cards:
 @media (min-width:768px) and (max-width:991px) {
   #research .yw-topics { font-size:clamp(.78rem,1.625vw,.9rem) }
 }
+@media screen and (max-width:767.98px) {
+  #research .yw-area-link { display:grid; grid-template-columns:24% minmax(0,1fr); align-items:stretch }
+  #research .yw-area-art { height:100%; aspect-ratio:auto; background-size:auto 302% }
+  #research .yw-area-text { padding:.85rem }
+  #research .yw-area-text h3 { font-size:1.04rem; line-height:1.25 }
+  #research .yw-topics { padding-top:.55rem; font-size:.86rem; gap:.25rem }
+}
+@media screen and (max-width:991.98px) {
+  .yw-actions { display:grid; grid-template-columns:minmax(2.4rem,.48fr) 1fr 1.06fr; gap:.34rem }
+  .yw-actions a { justify-content:center; text-align:center; padding:.55rem .15rem; gap:.2rem; min-height:44px; font-size:clamp(.78rem,3.5vw,.9rem) }
+  .yw-actions i, .yw-actions .yw-cv-long { display:none }
+  .yw-actions .yw-cv-short { display:inline !important }
+}
+@media screen and (max-width:370px) {
+  .yw-actions a span[aria-hidden] { display:none }
+}
 </style>
 <section id="research" class="yw-section" aria-labelledby="areas-heading" tabindex="-1">
   <header class="yw-heading">
@@ -47,13 +59,11 @@ home_cards:
   </header>
   <div class="yw-areas">
     {% for area in site.data.research.areas %}
-    {% assign card = page.home_cards[area.id] %}
     <article>
       <a class="yw-area-link" href="{{ '/research/' | relative_url }}#{{ area.id }}" aria-labelledby="card-{{ area.id }}">
         {% include widgets/area_art.html area=area %}
         <div class="yw-area-text">
-          <h3 id="card-{{ area.id }}">{{ card.title | default: area.title | escape }}<span aria-hidden="true">→</span></h3>
-          <p>{{ card.description | default: area.description | escape }}</p>
+          <h3 id="card-{{ area.id }}">{{ area.title | escape }}<span aria-hidden="true">→</span></h3>
           <ul class="yw-topics" aria-label="Research topics">
             {% case area.id %}
             {% when 'embodied-ai' %}
@@ -67,7 +77,7 @@ home_cards:
             {% when 'mobile-cps' %}
               <li>Android Security</li>
               <li>Side and Covert Channels</li>
-              <li>Sensor–Actuator Loop Security</li>
+              <li>Sensor and Actuator Security</li>
             {% endcase %}
           </ul>
         </div>
@@ -86,13 +96,22 @@ home_cards:
       <a href="{{ '/publications' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
     </header>
     <div class="yw-papers">
-      {% for paper in pubs %}
-        {% if paper.authors.first == site.data.profile.primary_name %}
-          {% include widgets/publication_item.html item=paper %}
-        {% endif %}
+      {% for key in page.featured_order %}
+        {% for paper in pubs %}
+          {% if paper.title contains key %}
+            {% include widgets/publication_item.html item=paper %}
+          {% endif %}
+        {% endfor %}
       {% endfor %}
       {% for paper in pubs %}
-        {% unless paper.authors.first == site.data.profile.primary_name %}
+        {% assign pinned = false %}
+        {% for key in page.featured_order %}
+          {% if paper.title contains key %}
+            {% assign pinned = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+        {% unless pinned %}
           {% include widgets/publication_item.html item=paper %}
         {% endunless %}
       {% endfor %}
