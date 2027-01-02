@@ -370,3 +370,50 @@ main h2[id^="year-"] { font-size: 1.55rem; margin: 0 0 .95rem }
   .yw-research .yw-about-index h1 { font-size: 1.85rem; margin-bottom: .6rem }
   .yw-research .yw-about-index a { padding-block: .34rem }
 }
+
+/* Keep all six year links visible on narrow phones. Retain overflow for future years. */
+@media screen and (max-width: 367px) {
+  .yw-publications #navbar-year a {
+    min-width: 2.55rem;
+    padding-inline: .06rem;
+    font-size: .8rem;
+  }
+  .yw-publications #navbar-year a[href="#earlier"] { flex: 1.2; min-width: 3rem }
+}
+
+/* Give touch users access to the whole menu in a short viewport. */
+@media screen and (min-width: 540px) and (max-width: 991.98px) and (max-height: 519px) {
+  .yw-nav.enhanced { max-height: 94vh; max-height: 94dvh }
+  .yw-nav.enhanced .yw-toggle[aria-expanded="true"] + #yw-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: .18rem .45rem;
+    padding: .35rem 0 .6rem;
+  }
+  .yw-nav #yw-links > li > a { min-height: 44px; padding-inline: .7rem }
+  .yw-nav #yw-links > li > a.yw-nav-cv { margin: 0; min-height: 44px }
+}
+
+/* Keep the selected Research heading visible above the fold in landscape. */
+@media screen and (max-width: 767.98px) and (max-height: 519px) and (orientation: landscape) {
+  .yw-research .yr-area .yw-area-art { grid-row: 2 }
+}
+@media screen and (min-width: 560px) and (max-width: 767.98px) and (max-height: 519px) {
+  .yw-research .yr-area { grid-template-columns: minmax(0,1fr) 31%; align-items: start }
+  .yw-research .yr-area .yw-area-art { grid-column: 2; grid-row: 1; margin-top: .25rem }
+}
+
+/* Compact the side index where the browser controls leave little height. */
+@media screen and (min-width: 768px) and (max-height: 519px) {
+  .yw-about .yw-about-index {
+    max-height: calc(100vh - var(--nav-h));
+    max-height: calc(100dvh - var(--nav-h));
+    padding-block: .25rem;
+    overflow-y: auto;
+  }
+  .yw-about .yw-about-index h1 { margin-bottom: .4rem }
+  .yw-about .yw-about-index nav a { padding-block: .32rem }
+}
+@media screen and (max-width: 991.98px) {
+  .yt-page .yt-links a { display: inline-flex; align-items: center; min-height: 2.4rem }
+}

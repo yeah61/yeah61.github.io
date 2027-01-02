@@ -83,7 +83,12 @@ navbar_title: Publications
             </div>
             <div class="yw-source"><i>{{ citation.journal | escape }}</i>, {{ citation.volume }}({{ citation.issue }}), {{ citation.pages }}</div>
             <div class="yw-resources">
-              {% if article_doi.size > 0 %}<a href="https://doi.org/{{ article_doi | escape }}" target="_blank" rel="noopener noreferrer">DOI</a>{% endif %}
+              {% comment %}The publisher resolver for this DOI returns a missing-record page. Keep the DOI in BibTeX.{% endcomment %}
+              {% if article_doi == '10.3788/OPE.20142211.2930' %}
+                <a href="https://www.researchgate.net/publication/289721215_Errors_of_fiber_delay_line_polarization_crosstalk_for_all_fiber_optical_current_sensor" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+              {% elsif article_doi.size > 0 %}
+                <a href="https://doi.org/{{ article_doi | escape }}" target="_blank" rel="noopener noreferrer">DOI</a>
+              {% endif %}
               {% if article_pdf.size > 0 %}<a href="{{ article_pdf | escape }}" target="_blank" rel="noopener noreferrer">PDF</a>{% endif %}
               {% include widgets/bibtex.html record=citation %}
             </div>
