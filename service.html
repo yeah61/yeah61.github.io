@@ -4,6 +4,7 @@ title: Academic Service
 navbar_title: Service
 permalink: /service/
 ---
+<style>#service li strong {font-weight:700;color:#16324f}</style>
 <div class="row mt-3" id="service">
     <div class="col-12">
         <div class="card border-0 shadow-sm bg-white mb-4">
@@ -16,7 +17,13 @@ permalink: /service/
                         {% for item in group.items %}
                         <li class="mb-2">
                             <div class="d-flex flex-column flex-sm-row justify-content-between">
-                                <span class="mr-sm-3">{{ item.name | escape }}</span>
+                                <span class="mr-sm-3">{%- assign label = item.name | escape -%}
+                                    {%- if group.title contains 'Program Committee' or group.title contains 'Conference' -%}
+                                        {%- assign label = label | replace: '(', '(<strong>' | replace: ')', '</strong>)' -%}
+                                    {%- endif -%}
+                                    {%- assign label = label | replace: '(TDSC)', '(<strong>TDSC</strong>)' -%}
+                                    {%- assign label = label | replace: '(TIOT)', '(<strong>TIOT</strong>)' -%}
+                                    {{- label | replace: 'USENIX Security', '<strong>USENIX Security</strong>' | replace: 'TrustCom', '<strong>TrustCom</strong>' | replace: 'SecureComm', '<strong>SecureComm</strong>' -}}</span>
                                 <span class="text-muted no-break"><em>{{ item.date | escape }}</em></span>
                             </div>
                         </li>
